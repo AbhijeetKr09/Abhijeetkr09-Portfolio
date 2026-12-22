@@ -1,0 +1,31 @@
+---
+import site from '../content/site.json';
+import Posts from './Posts.astro';
+
+const b = site.blog;
+---
+
+<section id="blog" class="section" aria-labelledby="blog-h">
+  <div class="wrap">
+    <header>
+      <h2 id="blog-h">{b.heading}</h2>
+      <p class="lede">{b.intro}</p>
+    </header>
+    <Posts level="h3" />
+  </div>
+</section>
+
+<style>
+  header {
+    display: grid;
+    gap: var(--s3) var(--gap);
+    margin-bottom: var(--s5);
+  }
+
+  @media (min-width: 60em) {
+    header {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: end;
+    }
+  }
+</style>

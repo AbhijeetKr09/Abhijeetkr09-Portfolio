@@ -1,0 +1,311 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+
+const { identity, meta, avionyz, rotoai, projects, toolbox, background } = site;
+const roles = [...rotoai.roles].reverse();
+const edu = background.resume;
+---
+
+<Base title={meta.resumeTitle} description={meta.resumeDescription} path="/resume">
+  <article class="wrap resume">
+    <header>
+      <h1>{identity.name}</h1>
+      <ul class="reach">
+        <li><a href={`mailto:${identity.email}`}>{identity.email}</a></li>
+        <li><a href={identity.linkedin.url}>{identity.linkedin.label}</a></li>
+        <li><a href={identity.github.url}>{identity.github.label}</a></li>
+      </ul>
+      <p class="summary">{site.resumeSummary}</p>
+      <div class="tools">
+        <button class="btn btn-primary" type="button" id="print-resume" hidden>Print or save as PDF</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="r-exp">
+      <h2 id="r-exp">Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>{avionyz.name}, {avionyz.role}</h3>
+          <p class="when">{avionyz.periodShort}</p>
+        </div>
+        <p>{avionyz.summary.split('. ')[0]}.</p>
+        <ul class="points">
+          {avionyz.resume.map((line) => <li>{line}</li>)}
+        </ul>
+        <p class="stack">Stack: {avionyz.stack}.</p>
+      </div>
+
+      {
+        roles.map((role) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3>
+                {rotoai.nameLong}, {role.title}
+              </h3>
+              <p class="when">{role.period}</p>
+            </div>
+            <ul class="points">
+              {role.bullets.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+            <p class="stack">Stack: {role.stack}.</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="r-proj">
+      <h2 id="r-proj">{site.resumeHeading}</h2>
+      {
+        projects.rows.map((row) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3>
+                {row.name}
+                {row.kind && <span class="kind">: {row.kind}</span>}
+              </h3>
+              {row.result && <p class="when">{row.result}</p>}
+            </div>
+            <p>{row.what}</p>
+            <p class="stack">Stack: {row.stack}.</p>
+          </div>
+        ))
+      }
+      <div class="entry">
+        <div class="entry-head">
+          <h3>{projects.win.name}</h3>
+          <p class="when">{projects.win.result}</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="r-skills">
+      <h2 id="r-skills">Skills</h2>
+      <dl class="skills">
+        {
+          toolbox.columns.map((col) => (
+            <div>
+              <dt>{col.label}</dt>
+              <dd>{col.items.join(', ')}</dd>
+            </div>
+          ))
+        }
+        <div>
+          <dt>{toolbox.languagesLabel}</dt>
+          <dd>{toolbox.languages}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="r-edu">
+      <h2 id="r-edu">Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>{edu.degree}</h3>
+          <p class="when">{edu.period}</p>
+        </div>
+        <p>{edu.school}. {edu.grade}.</p>
+      </div>
+      <div class="entry">
+        <h3>Certifications</h3>
+        <ul class="points">
+          {edu.certifications.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>{edu.committee.title}</h3>
+          <p class="when">{edu.committee.period}</p>
+        </div>
+        <p>{edu.committee.body}</p>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#print-resume');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>
+
+<style>
+  .resume {
+    padding-block: var(--s6) var(--section);
+    font-size: var(--step-1);
+  }
+
+  .resume > * {
+    max-width: 54rem;
+  }
+
+  h1 {
+    font-size: var(--step-6);
+    line-height: 1;
+  }
+
+  h2 {
+    margin: var(--s5) 0 var(--s2);
+    padding-bottom: var(--s1);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-3);
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  p {
+    max-width: none;
+    margin-bottom: 0.5em;
+  }
+
+  .reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s3);
+    margin-top: var(--s2);
+  }
+
+  .reach a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .summary {
+    margin-top: var(--s1);
+    font-size: var(--step-2);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .entry {
+    margin-bottom: var(--s3);
+    break-inside: avoid;
+  }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--s3);
+    margin-bottom: 0.25em;
+  }
+
+  .when {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .kind {
+    font-weight: 400;
+  }
+
+  .points {
+    margin-bottom: 0.5em;
+    padding-left: 1.1em;
+    list-style: square;
+  }
+
+  .points li {
+    margin-bottom: 0.25em;
+  }
+
+  .stack,
+  .skills dd {
+    color: var(--muted);
+  }
+
+  .skills > div {
+    display: grid;
+    gap: 0 var(--s3);
+    padding-block: var(--s1);
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 40em) {
+    .skills > div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+  }
+
+  @page {
+    margin: 14mm 15mm;
+  }
+
+  /* Paper: dark ink on no background, in the site's own ink. */
+  @media print {
+    :global(html) {
+      background: none;
+      font-size: 9.5pt;
+    }
+
+    :global(body) {
+      background: none;
+      color: var(--deep);
+    }
+
+    .when,
+    .stack,
+    .skills dd {
+      color: var(--line);
+    }
+
+    h2,
+    .skills > div {
+      border-bottom-color: var(--muted);
+    }
+
+    .resume {
+      padding: 0;
+    }
+
+    .resume > * {
+      max-width: none;
+    }
+
+    .tools {
+      display: none;
+    }
+
+    h1 {
+      font-size: 22pt;
+    }
+
+    h2 {
+      margin-top: 14pt;
+      font-size: 12pt;
+      break-after: avoid;
+    }
+
+    .reach a {
+      min-height: 0;
+      text-decoration: none;
+    }
+
+    .summary {
+      font-size: inherit;
+    }
+
+    .skills > div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+</style>

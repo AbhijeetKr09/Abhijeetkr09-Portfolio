@@ -1,0 +1,202 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import site from '../content/site.json';
+
+const c = site.contact;
+const t = site.terminal;
+const { email, linkedin, github } = site.identity;
+---
+
+<section id="contact" class="section" aria-labelledby="contact-h">
+  <div class="wrap in">
+    <div>
+    <h2 id="contact-h">{c.heading}</h2>
+    <p class="lede">{c.sentence}</p>
+    <p class="email"><a href={`mailto:${email}`}>{email}</a></p>
+    <div class="actions">
+      <!-- Shown by the script; without JS the address above is still a working link. -->
+      <button class="btn btn-primary" type="button" id="copy-email" data-email={email} data-done={c.copiedLabel} data-failed={c.copyFailedLabel} hidden>{c.copyLabel}</button>
+      <a class="btn" href={linkedin.url} rel="me">LinkedIn</a>
+      <a class="btn" href={github.url} rel="me">GitHub</a>
+    </div>
+    <p id="copy-status" role="status"></p>
+    </div>
+
+    <!-- Needs JavaScript, so the script reveals it -->
+    <div class="terminal" id="terminal" data-terminal hidden>
+      <h3>{t.heading}</h3>
+      <p class="muted">{t.intro}</p>
+      <div class="box">
+        <div class="screen" data-screen role="log" tabindex="0" aria-label="Terminal output"></div>
+        <form autocomplete="off">
+          <label for="cmd">{t.label}</label>
+          <input id="cmd" name="cmd" type="text" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+          <button class="btn" type="submit">Run</button>
+        </form>
+      </div>
+      <ul class="chips">
+        {t.chips.map((x) => <li><button type="button" data-run={x}>{x}</button></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import site from '../content/site.json';
+  import { startTerminal } from '../live/terminal';
+  startTerminal(document.querySelector<HTMLElement>('[data-terminal]')!, site);
+
+  const copy = document.querySelector<HTMLButtonElement>('#copy-email');
+  const status = document.querySelector<HTMLElement>('#copy-status');
+  if (copy && status && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.email ?? '');
+        status.textContent = copy.dataset.done ?? '';
+      } catch {
+        status.textContent = copy.dataset.failed ?? '';
+      }
+    });
+  }
+</script>
+
+<style>
+  .lede {
+    max-width: 22em;
+    margin-top: var(--s3);
+  }
+
+  .email {
+    max-width: none;
+    margin-top: var(--s4);
+    font-size: clamp(1.15rem, 0.7rem + 1.9vw, 2.125rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s4);
+  }
+
+  #copy-status {
+    min-height: 1.6em;
+    margin-top: var(--s2);
+    font-size: var(--step-1);
+  }
+
+  .in {
+    display: grid;
+    gap: var(--s6) var(--gap);
+  }
+
+  .in > * {
+    min-width: 0;
+  }
+
+  .terminal {
+    scroll-margin-top: calc(var(--bar) + var(--s3));
+  }
+
+  .terminal h3 {
+    font-size: var(--step-4);
+  }
+
+  .box {
+    margin-top: var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--deep);
+    font-family: var(--font-code);
+    font-size: var(--step-0);
+  }
+
+  .screen {
+    height: 21rem;
+    padding: var(--s2);
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+
+  .screen :global(p) {
+    max-width: none;
+    line-height: 1.6;
+  }
+
+  .screen :global(.hang) {
+    padding-left: 12ch;
+    text-indent: -12ch;
+  }
+
+  .screen :global(.cmd) {
+    margin-top: var(--s2);
+    color: var(--amber);
+  }
+
+  .screen :global(.cmd:first-child) {
+    margin-top: 0;
+  }
+
+  form {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s1) var(--s1) var(--s1) var(--s2);
+    border-top: 1px solid var(--line);
+  }
+
+  label {
+    color: var(--muted);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    caret-color: var(--amber);
+  }
+
+  form .btn {
+    min-height: 2.75rem;
+    padding-block: 0.3rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+    margin-top: var(--s2);
+  }
+
+  .chips button {
+    min-height: 2.75rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-code);
+    font-size: var(--step-0);
+    cursor: pointer;
+  }
+
+  .chips button:hover {
+    border-color: var(--amber);
+  }
+
+  @media (min-width: 60em) {
+    .in {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+/* Design tokens. Source: DESIGN.md (v4). Nothing outside this file defines a colour or a typeface. */
+:root {
+  color-scheme: dark;
+
+  --ground: #0b111b;
+  --deep: #070b12;
+  --raised: #131d2c;
+  --line: #26354b;
+  --glyph-dim: #3a4e6b;
+  --muted: #9aabc0;
+  --text: #eaf0f7;
+  --sky: #8dbde6;
+  --amber: #ffa62b;
+
+  --font: 'Mona Sans Variable', 'Mona Sans Fallback', sans-serif;
+  --font-code: 'Monaspace Neon', 'Courier New', monospace;
+
+  /* Code colours, used by the build-time highlighter */
+  --astro-code-foreground: var(--text);
+  --astro-code-background: var(--deep);
+  --astro-code-token-constant: var(--amber);
+  --astro-code-token-string: var(--amber);
+  --astro-code-token-string-expression: var(--amber);
+  --astro-code-token-comment: var(--muted);
+  --astro-code-token-keyword: var(--sky);
+  --astro-code-token-parameter: var(--text);
+  --astro-code-token-function: var(--sky);
+  --astro-code-token-punctuation: var(--muted);
+  --astro-code-token-link: var(--sky);
+
+  --step-0: 0.875rem;
+  --step-1: 1rem;
+  --step-2: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --step-4: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --step-5: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --step-6: clamp(2.75rem, 1.9rem + 3.8vw, 5.5rem);
+  --step-7: clamp(2.5rem, 1.5rem + 3.9vw, 5.25rem);
+
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s5: 3rem;
+  --s6: 4.5rem;
+  --section: clamp(5rem, 3rem + 7vw, 10rem);
+
+  --content: 84rem;
+  --pad: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --gap: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem);
+  --measure: 34em;
+  --radius: 6px;
+  --bar: 4rem;
+}

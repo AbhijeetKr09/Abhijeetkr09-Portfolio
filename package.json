@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-ak",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "gates": "bash scripts/checks.sh"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.5",
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource/monaspace-neon": "^5.3.1",
+    "astro": "~7.3",
+    "typescript": "^6.0.3"
+  }
+}

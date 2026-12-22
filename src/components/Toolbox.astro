@@ -1,0 +1,329 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import site from '../content/site.json';
+import { skills } from '../content/skills';
+import { usedAt, where } from '../live/match';
+
+const { toolbox: t, match: m } = site;
+const all = skills.map((k) => ({ ...k, at: usedAt(k, site) }));
+const places = ['Avionyz', 'RotoAI', ...site.projects.rows.map((r) => r.name)].filter((p) => all.some((k) => k.at.includes(p)));
+---
+
+<section id="toolbox" class="section" aria-labelledby="toolbox-h" data-toolbox>
+  <div class="wrap">
+    <div class="top">
+      <div class="say">
+        <h2 id="toolbox-h">{t.heading}</h2>
+        <p class="answer">
+          <b data-count>{all.length}</b>
+          <span data-line>{m.resting[0]} {m.resting[1]}</span>
+        </p>
+        <p class="missing" data-missing></p>
+      </div>
+
+      <!-- Shown by the script; it does nothing without JavaScript -->
+      <form>
+        <h3>{m.heading}</h3>
+        <p class="muted">{m.body}</p>
+        <label for="job">{m.label}</label>
+        <textarea id="job" rows="4" aria-describedby="job-note"></textarea>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">{m.button}</button>
+          {m.samples.map((x, i) => <button class="btn" type="button" data-sample={i}>{x.label}</button>)}
+          <button class="btn" type="button" data-copy hidden>{m.copy}</button>
+          <button class="btn" type="button" data-clear hidden>{m.reset}</button>
+        </div>
+        <p id="job-note" class="muted small">{m.privacy}</p>
+        <p class="said" data-said role="status"></p>
+      </form>
+    </div>
+
+    <div class="filters" role="group" aria-label={m.filter}>
+      <span class="muted" aria-hidden="true">{m.filter}</span>
+      <button type="button" data-place="" aria-pressed="true">{m.all}</button>
+      {places.map((p) => <button type="button" data-place={p} aria-pressed="false">{p}</button>)}
+    </div>
+
+    <ul class="wall" data-wall>
+      {
+        all.map((k) => (
+          <li class={`s${Math.min(4, k.at.length)}`} data-skill={k.name} data-plain={k.plain} data-at={k.at.join('|')} data-where={where(k, k.at)}>
+            <button type="button">{k.name}</button>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="detail" data-detail role="status">{m.pick}</p>
+  </div>
+</section>
+
+<script>
+  import site from '../content/site.json';
+  import { startToolbox } from '../live/toolbox';
+  startToolbox(document.querySelector<HTMLElement>('[data-toolbox]')!, site);
+</script>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--s5) var(--gap);
+  }
+
+  .top > * {
+    min-width: 0;
+  }
+
+  .answer {
+    max-width: 19em;
+    margin-top: var(--s4);
+    font-size: var(--step-4);
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    scroll-margin-top: calc(var(--bar) + var(--s3));
+  }
+
+  .answer b {
+    display: block;
+    color: var(--amber);
+    font-size: clamp(5rem, 2rem + 12vw, 13rem);
+    font-stretch: 88%;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.055em;
+    line-height: 0.82;
+    margin-bottom: var(--s3);
+    white-space: nowrap;
+  }
+
+  .missing:not(:empty) {
+    margin-top: var(--s2);
+    color: var(--muted);
+  }
+
+  form,
+  .filters,
+  .detail {
+    display: none;
+  }
+
+  .is-live form {
+    display: block;
+    align-self: end;
+    padding: clamp(1.25rem, 2.4vw, 2.25rem);
+    border-radius: var(--radius);
+    background: var(--raised);
+  }
+
+  h3 {
+    font-size: var(--step-4);
+  }
+
+  h3 + p {
+    margin-top: var(--s1);
+  }
+
+  label {
+    display: block;
+    margin-block: var(--s3) var(--s1);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    padding: var(--s2);
+    border: 1px solid var(--glyph-dim);
+    border-radius: var(--radius);
+    background: var(--deep);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+    margin-top: var(--s2);
+  }
+
+  .actions .btn {
+    min-height: 3rem;
+    padding-inline: 1.1rem;
+  }
+
+  .small {
+    margin-top: var(--s2);
+    font-size: var(--step-0);
+  }
+
+  .said:not(:empty) {
+    margin-top: var(--s1);
+    font-weight: 600;
+  }
+
+  .is-live .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s3);
+    margin-top: var(--s5);
+    padding-block: var(--s1);
+    border-block: 1px solid var(--line);
+    font-size: var(--step-1);
+  }
+
+  .filters button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .filters button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+
+  .filters button[aria-pressed='true'] {
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  /* The wall: a word is as big as the amount of work behind it */
+  .wall {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 clamp(0.9rem, 1.7vw, 1.75rem);
+    margin-top: var(--s4);
+  }
+
+  /* keeps the last line from stretching */
+  .wall::after {
+    content: '';
+    flex: 1 0 20%;
+  }
+
+  .wall li {
+    --size: clamp(1.15rem, 0.95rem + 0.8vw, 1.7rem);
+    transform-origin: left top;
+  }
+
+  .wall .s1 {
+    --size: clamp(1.5rem, 1.1rem + 1.6vw, 2.7rem);
+  }
+
+  .wall .s2 {
+    --size: clamp(1.9rem, 1.2rem + 2.7vw, 3.9rem);
+  }
+
+  .wall .s3 {
+    --size: clamp(2.4rem, 1.3rem + 4vw, 5.2rem);
+  }
+
+  .wall .s4 {
+    --size: clamp(3rem, 1.4rem + 6vw, 7.2rem);
+  }
+
+  .wall button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--size);
+    font-stretch: 90%;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.25s;
+  }
+
+  .wall .s0 button,
+  .wall .s1 button {
+    letter-spacing: -0.02em;
+  }
+
+  .wall .s0 button {
+    color: var(--muted);
+  }
+
+  .wall .s1 button {
+    color: var(--sky);
+  }
+
+  .wall button:hover,
+  .wall .is-picked button {
+    color: var(--amber);
+  }
+
+  .wall .is-picked button {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.12em;
+  }
+
+  .wall .is-lit {
+    --size: clamp(1.9rem, 1.2rem + 2.7vw, 3.9rem);
+  }
+
+  .wall .is-lit button {
+    color: var(--amber);
+  }
+
+  .wall .is-dim {
+    --size: 1.0625rem;
+  }
+
+  .wall .is-dim button {
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+
+  .wall:global(.is-waiting) li {
+    visibility: hidden;
+  }
+
+  /* stays in view while the wall scrolls behind it */
+  .is-live .detail {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    background: var(--ground);
+    padding-bottom: var(--s2);
+    min-height: 3.2em;
+    max-width: none;
+    margin-top: var(--s4);
+    padding-top: var(--s2);
+    border-top: 1px solid var(--line);
+    font-size: var(--step-3);
+    line-height: 1.4;
+  }
+
+  .detail :global(b) {
+    font-weight: 600;
+  }
+
+  .detail :global(span) {
+    color: var(--amber);
+  }
+
+  @media (min-width: 60em) {
+    .top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,480 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import { Image } from 'astro:assets';
+import site from '../content/site.json';
+import desktopShot from '../assets/avionyz-home.png';
+import mobileShot from '../assets/avionyz-mobile.png';
+
+const a = site.avionyz;
+const d = a.demo;
+---
+
+<section id="avionyz" class="section" aria-labelledby="avionyz-h">
+  <div class="wrap">
+    <header>
+      <h2 id="avionyz-h">{a.name}</h2>
+      <div>
+        <p class="lede">{a.summary}</p>
+        <p class="meta">
+          <span class="muted">{a.role}, {a.period}</span>
+          {a.links.map((l) => <a href={l.url}>{l.label}</a>)}
+        </p>
+      </div>
+    </header>
+
+    <h3 class="ask" id="built-h">{a.builtHeading}</h3>
+    <div class="parts" data-avionyz>
+      <div class="tabs" role="tablist" aria-labelledby="built-h" aria-orientation="vertical">
+        {
+          a.built.map((b) => (
+            <button type="button" role="tab" id={`tab-${b.id}`} aria-controls={`part-${b.id}`}>
+              {b.title}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="stage">
+        {
+          a.built.map((b) => (
+            <div
+              class="panel"
+              role="tabpanel"
+              id={`part-${b.id}`}
+              aria-labelledby={`tab-${b.id}`}
+              data-draft={d.draft}
+              data-live={d.live}
+              data-idle={d.idle}
+            >
+              <div class="demo">
+                {b.id === 'site' && (
+                  <>
+                    <div class="window" data-window tabindex="0" role="group" aria-label="avionyz.com, scrollable">
+                      <Image class="wide" src={desktopShot} alt={a.shots.desktopAlt} widths={[480, 784]} sizes="(min-width: 60em) 56vw, 90vw" format="webp" quality={82} />
+                      <Image class="narrow" src={mobileShot} alt={a.shots.mobileAlt} widths={[360, 716]} sizes="24rem" format="webp" quality={82} />
+                    </div>
+                    <label class="range">
+                      <span>{d.width}</span>
+                      <input type="range" min="28" max="100" value="100" />
+                    </label>
+                  </>
+                )}
+                {b.id === 'cms' && (
+                  <div class="cms">
+                    <form autocomplete="off">
+                      <label for="headline">{d.headline}</label>
+                      <input id="headline" type="text" maxlength="70" value={d.sample} />
+                      <button class="btn btn-primary" type="submit">{d.publish}</button>
+                    </form>
+                    <div class="front" data-front>
+                      <p class="lead" data-lead>{d.sample}</p>
+                      <p class="when" data-when role="status">{d.draft}</p>
+                      <div class="rows" aria-hidden="true"><i /><i /><i /></div>
+                    </div>
+                  </div>
+                )}
+                {b.id === 'dash' && (
+                  <>
+                    <p class="value" aria-hidden="true"><b data-value>0</b></p>
+                    <canvas tabindex="0" role="img" aria-label="A line graph of sample numbers that keep arriving. Use the left and right arrow keys to read a value." />
+                  </>
+                )}
+                {b.id === 'cloud' && (
+                  <>
+                    <canvas aria-hidden="true" />
+                    <div class="send">
+                      <button class="btn btn-primary" type="button" data-send="300">{d.many}</button>
+                      <button class="btn" type="button" data-send="20">{d.few}</button>
+                      <p><b data-out="busy">0</b> running <b data-out="served">0</b> served</p>
+                      <p class="idle" data-out="idle" role="status">{d.idle}</p>
+                    </div>
+                  </>
+                )}
+              </div>
+              <div class="say">
+                <h4>{b.title}</h4>
+                <p>{b.body}</p>
+                <p class="note muted">{b.note}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="now">{a.now}</p>
+  </div>
+</section>
+
+<script>
+  import { startAvionyz } from '../live/avionyz';
+  startAvionyz(document.querySelector<HTMLElement>('[data-avionyz]')!);
+</script>
+
+<style>
+  header {
+    display: grid;
+    gap: var(--s3) var(--gap);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s3);
+    max-width: none;
+    margin-top: var(--s2);
+  }
+
+  .meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+
+  .ask {
+    margin-top: var(--s6);
+    font-size: var(--step-4);
+  }
+
+  .parts {
+    display: grid;
+    gap: var(--s3) var(--gap);
+    margin-top: var(--s3);
+  }
+
+  .parts > * {
+    min-width: 0;
+  }
+
+  /* Without JavaScript every part shows, one after another */
+  .tabs,
+  .parts:not(:global(.is-live)) .range,
+  .parts:not(:global(.is-live)) .narrow,
+  .parts:not(:global(.is-live)) .cms,
+  .parts:not(:global(.is-live)) canvas,
+  .parts:not(:global(.is-live)) .value,
+  .parts:not(:global(.is-live)) .send,
+  .parts:not(:global(.is-live)) .note {
+    display: none;
+  }
+
+  .is-live .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+
+  .is-live h4 {
+    display: none;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: var(--step-3);
+  }
+
+  [role='tab'] {
+    position: relative;
+    min-height: 3.5rem;
+    padding: 0.7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  [role='tab']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [role='tab']:hover,
+  [role='tab'][aria-selected='true'] {
+    color: var(--text);
+  }
+
+  [role='tab'][aria-selected='true']::after {
+    transform: none;
+  }
+
+  .demo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: clamp(26rem, 46vw, 38rem);
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--deep);
+  }
+
+  .is-live .panel:not([hidden]) .demo {
+    animation: open 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes open {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .say {
+    display: grid;
+    gap: var(--s1) var(--gap);
+    margin-top: var(--s3);
+  }
+
+  .note {
+    font-size: var(--step-0);
+  }
+
+  .panel + .panel {
+    margin-top: var(--s5);
+  }
+
+  .is-live .panel + .panel {
+    margin-top: 0;
+  }
+
+  /* The site */
+  .window {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    margin-inline: auto;
+    overflow: hidden auto;
+    background: var(--text);
+    overscroll-behavior: auto;
+    scrollbar-color: var(--muted) var(--text);
+  }
+
+  .window :global(img) {
+    width: 100%;
+  }
+
+  .window :global(.narrow),
+  .is-phone :global(.wide) {
+    display: none;
+  }
+
+  .is-phone :global(.narrow) {
+    display: block;
+  }
+
+  .range {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: 0.4rem var(--s2);
+    font-size: var(--step-0);
+  }
+
+  input[type='range'] {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    accent-color: var(--amber);
+    cursor: pointer;
+  }
+
+  /* The CMS */
+  .cms {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+  }
+
+  form {
+    display: grid;
+    gap: var(--s1);
+    align-content: center;
+    padding: var(--s3);
+  }
+
+  form label {
+    font-size: var(--step-0);
+  }
+
+  form input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--glyph-dim);
+    border-radius: var(--radius);
+    background: var(--ground);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--step-1);
+  }
+
+  .front {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--s3);
+    background: var(--text);
+    color: var(--deep);
+  }
+
+  .lead {
+    font-size: var(--step-5);
+    font-stretch: 92%;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .when {
+    margin-top: var(--s2);
+    font-size: var(--step-0);
+  }
+
+  .rows {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .rows i {
+    height: clamp(2.5rem, 7vw, 6rem);
+    border-radius: 3px;
+    background: var(--sky);
+  }
+
+  .is-out .lead {
+    animation: print 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .is-out .rows i {
+    animation: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes print {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: translateX(calc(-100% - var(--s2)));
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* The dashboard and the functions */
+  canvas {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  #part-dash canvas {
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+
+  .value {
+    position: absolute;
+    top: var(--s2);
+    left: var(--s3);
+    font-size: var(--step-6);
+    font-stretch: 92%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .value b,
+  .send b {
+    color: var(--amber);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #part-cloud canvas {
+    margin-top: var(--s3);
+  }
+
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s1) var(--s2);
+    padding: var(--s3);
+  }
+
+  .idle {
+    min-height: 1.55em;
+    color: var(--muted);
+    font-size: var(--step-1);
+  }
+
+  .now {
+    margin-top: var(--s5);
+    font-weight: 600;
+  }
+
+  @media (min-width: 48em) {
+    .cms {
+      grid-template: 1fr / minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .say {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+
+  @media (min-width: 60em) {
+    header {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .parts:global(.is-live) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    }
+
+    .is-live .tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    [role='tab'] {
+      min-height: 5rem;
+      font-size: var(--step-3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-live .panel:not([hidden]) .demo,
+    .is-out .lead,
+    .is-out .rows i {
+      animation: none;
+    }
+  }
+</style>

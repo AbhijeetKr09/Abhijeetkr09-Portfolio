@@ -1,0 +1,60 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+---
+
+<div class="lab" data-lab>
+  <canvas role="img" aria-label="Line chart. A network is fitted to ten readings of a fading vibration. With the physics rule on, its curve follows the true motion past the last reading."></canvas>
+  <div class="controls">
+    <label><input type="checkbox" checked /> Use the physics rule</label>
+    <button class="btn" type="button">Train again</button>
+  </div>
+  <dl class="live">
+    <div><dt>Training steps</dt><dd data-out="epoch">0</dd></div>
+    <div><dt>Average miss where there are no readings</dt><dd data-out="miss">...</dd></div>
+  </dl>
+</div>
+
+<script>
+  import { startLab } from '../../live/lab';
+  startLab(document.querySelector<HTMLElement>('[data-lab]')!);
+</script>
+
+<style>
+  canvas {
+    display: block;
+    width: 100%;
+    height: clamp(17rem, 38vw, 30rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--deep);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s1) var(--s3);
+    margin-block: var(--s2);
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  input {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--amber);
+  }
+
+  .live {
+    max-width: none;
+  }
+</style>

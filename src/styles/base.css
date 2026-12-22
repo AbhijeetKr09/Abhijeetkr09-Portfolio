@@ -1,0 +1,233 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--bar);
+  background: var(--ground);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--step-2);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--deep);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-stretch: 92%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+h1 {
+  font-size: var(--step-7);
+}
+
+h2 {
+  font-size: var(--step-6);
+}
+
+h3 {
+  font-size: var(--step-3);
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.lede {
+  font-size: var(--step-4);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  max-width: 28em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--glyph-dim);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+
+.btn:hover {
+  background: var(--text);
+  color: var(--ground);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--deep);
+}
+
+.btn-primary:hover {
+  border-color: var(--text);
+}
+
+.skip {
+  position: fixed;
+  top: var(--s1);
+  left: var(--s1);
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--amber);
+  color: var(--deep);
+  font-weight: 600;
+  transform: translateY(-250%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-code);
+}
+
+/* Live numbers: a label and a value that code keeps up to date */
+.live {
+  display: grid;
+  max-width: 26rem;
+  font-size: var(--step-0);
+}
+
+.live > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-block: 0.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.live dt {
+  color: var(--muted);
+}
+
+.live dd {
+  color: var(--amber);
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Paper is white: without this, browsers print the dark scheme's black page */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .skip {
+    display: none;
+  }
+}

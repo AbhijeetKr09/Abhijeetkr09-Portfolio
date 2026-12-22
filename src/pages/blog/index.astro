@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Posts from '../../components/Posts.astro';
+import site from '../../content/site.json';
+
+const b = site.blog;
+---
+
+<Base title={b.title} description={b.description} path="/blog">
+  <div class="wrap page">
+    <h1>{b.heading}</h1>
+    <p class="lede">{b.intro}</p>
+    <Posts level="h2" />
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--s6) var(--section);
+  }
+
+  .lede {
+    margin-block: var(--s3) var(--s5);
+  }
+</style>

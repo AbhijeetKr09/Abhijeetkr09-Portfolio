@@ -1,0 +1,274 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import site from '../content/site.json';
+
+const r = site.rotoai;
+---
+
+<section id="rotoai" class="section" aria-labelledby="rotoai-h">
+  <div class="wrap">
+    <header>
+      <h2 id="rotoai-h">{r.name}</h2>
+      <p class="lede">{r.summary}</p>
+    </header>
+  </div>
+
+  <div class="rig" data-rotor>
+    <canvas data-machine role="img" aria-label={r.demo.alt}></canvas>
+    <canvas data-traces aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="controls">
+        <label>
+          <span>{r.demo.slider}</span>
+          <input type="range" min="0" max="100" value="0" />
+        </label>
+        <dl class="live">
+          <div><dt>{r.demo.state}</dt><dd data-out="state">Normal</dd></div>
+          <div class="gap"><dt>{r.demo.gap}</dt><dd data-out="gap">0%</dd></div>
+        </dl>
+      </div>
+
+      <div class="years" role="group" aria-label="My roles at RotoAI">
+        {
+          r.stages.map((s) => (
+            <button type="button" data-role>
+              <span>{s.period}</span>
+              <b>{s.title}</b>
+            </button>
+          ))
+        }
+      </div>
+      {
+        r.stages.map((s) => (
+          <div class="detail" data-detail>
+            <h3>{s.title}, {s.period}</h3>
+            <div>
+              <p class="body">{s.body}</p>
+              <p class="shows muted">{s.shows}</p>
+            </div>
+            {s.numbers.length > 0 && (
+              <dl class="numbers">
+                {s.numbers.map(([value, label]) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        ))
+      }
+      <p class="caption muted">{r.demo.caption}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startRotor } from '../live/rotor';
+  startRotor(document.querySelector<HTMLElement>('[data-rotor]')!);
+</script>
+
+<style>
+  .section {
+    background: var(--deep);
+  }
+
+  header {
+    display: grid;
+    gap: var(--s3) var(--gap);
+  }
+
+  canvas,
+  .controls,
+  .years,
+  .shows,
+  .caption {
+    display: none;
+  }
+
+  .is-live canvas:not([hidden]) {
+    display: block;
+    width: 100%;
+  }
+
+  .is-live [data-machine] {
+    height: clamp(15rem, min(60svh, 80vw), 40rem);
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .is-live [data-machine]:active {
+    cursor: grabbing;
+  }
+
+  .is-live [data-traces] {
+    height: 11rem;
+  }
+
+  .is-live .controls {
+    display: grid;
+    gap: var(--s2) var(--gap);
+    padding-block: var(--s3);
+  }
+
+  .is-live .shows,
+  .is-live .caption {
+    display: block;
+  }
+
+  .is-live h3 {
+    display: none;
+  }
+
+  label {
+    display: grid;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    accent-color: var(--amber);
+    cursor: pointer;
+  }
+
+  .live {
+    max-width: none;
+  }
+
+  [data-stage='0'] .gap,
+  [data-stage='1'] .gap {
+    visibility: hidden;
+  }
+
+  .is-live .years {
+    display: grid;
+    margin-top: var(--s3);
+  }
+
+  .years button {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    align-content: start;
+    padding: var(--s2) 0;
+    border: 0;
+    border-top: 1px solid var(--glyph-dim);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  /* the line fills up to the year being shown */
+  .years button::before {
+    content: '';
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 3px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .years span {
+    font-size: var(--step-0);
+  }
+
+  .years b {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .years button:hover,
+  .years button[aria-pressed='true'] {
+    color: var(--text);
+  }
+
+  .years button[aria-pressed='true']::before {
+    transform: none;
+  }
+
+  .detail {
+    display: grid;
+    gap: var(--s3) var(--gap);
+    margin-top: var(--s4);
+  }
+
+  .body {
+    font-size: var(--step-3);
+    line-height: 1.4;
+  }
+
+  .shows {
+    margin-top: var(--s2);
+  }
+
+  .numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+  }
+
+  .numbers > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .numbers dd {
+    font-size: var(--step-6);
+    font-stretch: 92%;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .numbers dt {
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+  }
+
+  .caption {
+    margin-top: var(--s4);
+    font-size: var(--step-0);
+  }
+
+  @media (min-width: 48em) {
+    .is-live .controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .is-live .years {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .is-live .detail {
+      min-height: 13rem;
+      align-content: start;
+    }
+  }
+
+  @media (min-width: 60em) {
+    header {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .detail {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .numbers {
+      justify-content: space-between;
+      flex-wrap: nowrap;
+    }
+  }
+</style>

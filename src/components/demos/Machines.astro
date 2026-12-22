@@ -1,0 +1,134 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+const machines = ['Fan', 'Pump', 'Motor', 'Turbine'];
+---
+
+<!-- Needs JavaScript, so the script reveals it -->
+<div class="game" data-game hidden>
+  <div class="bar-row">
+    <p class="status" data-status role="status">Four machines, one about to fail. Click it when you spot it.</p>
+    <button class="btn btn-primary" type="button" data-go data-again="Play again">Start the machines</button>
+    <button class="btn" type="button" data-give hidden>Show me the answer</button>
+  </div>
+  <div class="machines">
+    {
+      machines.map((m) => (
+        <button type="button" data-pick={m}>
+          <span>{m}</span>
+          <canvas aria-hidden="true" />
+        </button>
+      ))
+    }
+  </div>
+  <dl class="score">
+    <div><dt>Rounds</dt><dd data-out="rounds">0</dd></div>
+    <div><dt>You</dt><dd data-out="you">0</dd></div>
+    <div><dt>Detector</dt><dd data-out="model">0</dd></div>
+  </dl>
+</div>
+
+<script>
+  import { startGame } from '../../live/game';
+  startGame(document.querySelector<HTMLElement>('[data-game]')!);
+</script>
+
+<style>
+
+  .bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2) var(--s3);
+    align-content: center;
+    min-height: 9rem;
+    margin-bottom: var(--s2);
+  }
+
+  .status {
+    flex: 1 1 18rem;
+    font-weight: 600;
+  }
+
+  .machines {
+    display: grid;
+    gap: var(--s1);
+  }
+
+  .machines button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--deep);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .machines button:disabled {
+    cursor: default;
+  }
+
+  .machines button:enabled:hover {
+    border-color: var(--text);
+  }
+
+  .machines .is-failing {
+    border-color: var(--amber);
+  }
+
+  .machines span {
+    display: block;
+    padding: 0.4rem 0.8rem 0;
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+
+  .machines canvas {
+    display: block;
+    width: 100%;
+    height: 4.25rem;
+  }
+
+  @media (min-width: 48em) {
+    .bar-row {
+      min-height: 5.5rem;
+    }
+
+    .machines {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s2);
+    }
+
+    .machines canvas {
+      height: 9rem;
+    }
+  }
+
+  .score {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s4);
+    margin-top: var(--s2);
+  }
+
+  .score > div {
+    display: flex;
+    gap: var(--s1);
+  }
+
+  .score dt {
+    color: var(--muted);
+  }
+
+  .score dd {
+    color: var(--amber);
+    font-family: var(--font-code);
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import site from '../content/site.json';
+
+const f = site.footer;
+const { email, linkedin, github } = site.identity;
+const home = Astro.url.pathname === '/';
+const end = home ? f.home : f.other;
+---
+
+<footer data-footer>
+  <div class="wrap in">
+    <div class="end">
+      <p class="bye">{end.heading}</p>
+      <p class="note">{end.note}</p>
+      <a class="btn" href={end.href}>{end.link}</a>
+    </div>
+
+    <div class="engine">
+      <canvas aria-hidden="true"></canvas>
+      <p class="speed" aria-hidden="true" hidden>Fan speed <span data-speed></span></p>
+    </div>
+
+    <div class="links">
+      <nav aria-label="Footer">
+        <ul>
+          {site.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <!-- the homepage has these right above, in the contact section -->
+      {!home && (
+        <ul>
+          <li><a href={`mailto:${email}`}>Email</a></li>
+          <li><a href={linkedin.url} rel="me">LinkedIn</a></li>
+          <li><a href={github.url} rel="me">GitHub</a></li>
+        </ul>
+      )}
+    </div>
+  </div>
+  <div class="wrap small">
+    <p>{site.identity.name}</p>
+    <p>{f.built}</p>
+    <p>Updated <time datetime={site.meta.updated}>{site.meta.updatedLabel}</time></p>
+  </div>
+</footer>
+
+<script>
+  import { startFooter } from '../live/footer';
+  startFooter(document.querySelector<HTMLElement>('[data-footer]')!);
+</script>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+    background: var(--deep);
+  }
+
+  .in {
+    display: grid;
+    gap: var(--s5) var(--gap);
+    padding-top: var(--s6);
+  }
+
+  .bye {
+    max-width: 9em;
+    font-size: var(--step-5);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .note {
+    max-width: 26em;
+    margin-top: var(--s3);
+    font-size: var(--step-3);
+    line-height: 1.45;
+  }
+
+  .btn {
+    margin-top: var(--s4);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--amber);
+  }
+
+  .engine {
+    position: relative;
+    order: 1;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 11rem;
+    touch-action: pan-y;
+  }
+
+  .speed {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--muted);
+    font-size: var(--step-0);
+  }
+
+  .speed span {
+    display: inline-block;
+    min-width: 4ch;
+    color: var(--amber);
+    font-family: var(--font-code);
+    text-align: right;
+  }
+
+  .small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s4);
+    padding-block: var(--s3);
+    color: var(--muted);
+    font-size: var(--step-0);
+  }
+
+  .small p {
+    max-width: none;
+  }
+
+  /* the ground line the engine sits on */
+  .small::before {
+    content: '';
+    flex-basis: 100%;
+    margin-top: calc(-1 * var(--s3));
+    margin-bottom: var(--s1);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 60em) {
+    .in {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .engine {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      align-self: end;
+    }
+
+    canvas {
+      height: clamp(16rem, 27vw, 24rem);
+    }
+
+    .links {
+      align-self: end;
+      padding-bottom: var(--s3);
+    }
+
+    .small p:last-child {
+      margin-left: auto;
+    }
+  }
+
+  @media print {
+    footer {
+      display: none;
+    }
+  }
+</style>

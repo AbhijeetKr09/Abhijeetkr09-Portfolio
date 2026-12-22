@@ -1,0 +1,156 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import { Code } from 'astro:components';
+import Base from '../../layouts/Base.astro';
+import Machines from '../../components/demos/Machines.astro';
+import Physics from '../../components/demos/Physics.astro';
+import Clock from '../../components/demos/Clock.astro';
+import site from '../../content/site.json';
+import watch from '../../live/watch.ts?raw';
+import pinn from '../../live/pinn.ts?raw';
+import clock from '../../live/clock.ts?raw';
+
+export const getStaticPaths = (async () => {
+  const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, next: posts[(i + 1) % posts.length] } }));
+}) satisfies GetStaticPaths;
+
+const { post, next } = Astro.props;
+const { title, description, date, demo } = post.data;
+const { Content } = await render(post);
+
+// The code shown is cut from the files the page runs, so the two cannot drift apart.
+const cut = (source: string, name: string) =>
+  source.replace(/\r/g, '').split(`// #region ${name}\n`)[1].split(`// #endregion ${name}`)[0].trimEnd();
+const undent = (code: string) => (code.startsWith('  ') ? code.replace(/^ {2}/gm, '') : code);
+const demos = {
+  machines: { note: 'Simulated machines, made for this post. This is not RotoAI code or data.', code: cut(watch, 'watcher'), about: 'The detector, as it runs above' },
+  physics: { note: 'A demo made for this post. It is not RotoAI code or data.', code: cut(pinn, 'step'), about: 'One training step, as it runs above' },
+  clock: { note: 'A simulated shaft, made for this post.', code: cut(clock, 'clock'), about: 'The two readings, as they run above' },
+};
+const d = demo && demos[demo];
+const iso = date.toISOString().slice(0, 10);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: iso,
+  author: { '@type': 'Person', name: site.identity.name, url: new URL('/', Astro.site).href },
+};
+---
+
+<Base title={`${title}: ${site.identity.name}`} description={description} path={`/blog/${post.id}`} jsonLd={jsonLd}>
+  <article class="wrap">
+    <header>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="muted date">
+        <time datetime={iso}>{date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>
+      </p>
+    </header>
+    {
+      d && (
+        <div class="demo">
+          {demo === 'machines' && <Machines />}
+          {demo === 'physics' && <Physics />}
+          {demo === 'clock' && <Clock />}
+          <p class="note muted">{d.note}</p>
+        </div>
+      )
+    }
+    <div class="prose">
+      <Content />
+      {
+        d && (
+          <>
+            <h2>{d.about}</h2>
+            <Code code={undent(d.code)} lang="ts" theme="css-variables" tabindex="0" />
+          </>
+        )
+      }
+    </div>
+    <p class="next">
+      <a href="/blog">{site.blog.all}</a>
+      {next.id !== post.id && <span>Next: <a href={`/blog/${next.id}`}>{next.data.title}</a></span>}
+    </p>
+  </article>
+</Base>
+
+<style>
+  article {
+    padding-block: var(--s6) var(--section);
+  }
+
+  h1 {
+    max-width: 14em;
+    font-size: var(--step-6);
+  }
+
+  .lede {
+    margin-top: var(--s3);
+  }
+
+  .date,
+  .note {
+    margin-top: var(--s2);
+    font-size: var(--step-0);
+  }
+
+  .demo {
+    margin-top: var(--s5);
+  }
+
+  .prose {
+    max-width: 42rem;
+    margin: var(--s6) auto 0;
+  }
+
+  .prose :global(p) {
+    max-width: none;
+    line-height: 1.65;
+  }
+
+  .prose :global(p + p) {
+    margin-top: 1.1em;
+  }
+
+  .prose :global(h2) {
+    margin: 2em 0 0.6em;
+    font-size: var(--step-4);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .prose :global(pre) {
+    margin: var(--s2) 0 0;
+    max-height: 34rem;
+    padding: var(--s3);
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--s4);
+    max-width: none;
+    margin-top: var(--s6);
+    padding-top: var(--s2);
+    border-top: 1px solid var(--line);
+  }
+
+  .next a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+</style>

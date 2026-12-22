@@ -1,0 +1,523 @@
+{
+  "meta": {
+    "title": "Abhijeet Kumar: full-stack developer and AI/ML engineer",
+    "description": "Abhijeet Kumar is a full-stack developer and AI/ML engineer. Founding engineer at Avionyz, an aviation media platform live on AWS, and AI-ML engineer at RotoAI (IIT Delhi).",
+    "resumeTitle": "Resume: Abhijeet Kumar",
+    "resumeDescription": "Resume of Abhijeet Kumar: full stack and cloud engineer at Avionyz, AI-ML engineer at RotoAI (IIT Delhi).",
+    "updated": "2026-12-22",
+    "updatedLabel": "22 Dec 2026"
+  },
+  "identity": {
+    "name": "Abhijeet Kumar",
+    "email": "abhijeet.kumar7982@gmail.com",
+    "linkedin": {
+      "label": "linkedin.com/in/Abhijeet-Kr09",
+      "url": "https://www.linkedin.com/in/Abhijeet-Kr09"
+    },
+    "github": {
+      "label": "github.com/AbhijeetKr09",
+      "url": "https://github.com/AbhijeetKr09"
+    }
+  },
+  "nav": [
+    {
+      "label": "Avionyz",
+      "href": "/#avionyz"
+    },
+    {
+      "label": "RotoAI",
+      "href": "/#rotoai"
+    },
+    {
+      "label": "Projects",
+      "href": "/#projects"
+    },
+    {
+      "label": "Toolbox",
+      "href": "/#toolbox"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
+    },
+    {
+      "label": "Resume",
+      "href": "/resume"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
+  ],
+  "hero": {
+    "lines": [
+      "Full-stack developer.",
+      "AI/ML engineer."
+    ],
+    "intro": {
+      "before": "I'm Abhijeet Kumar. I work on ",
+      "link": {
+        "label": "Avionyz",
+        "url": "https://avionyz.com"
+      },
+      "after": ", an aviation platform, and at RotoAI (IIT Delhi), where models learn to predict machine faults."
+    },
+    "start": "Start the engine",
+    "resume": "Read my resume",
+    "speed": "Fan speed",
+    "statement": "I build the page, the server behind it, and the model that learns from the data."
+  },
+  "avionyz": {
+    "name": "Avionyz",
+    "role": "Full stack and cloud engineer (founding engineer)",
+    "period": "Aug 2024 to present",
+    "periodShort": "Aug 2024 – present",
+    "summary": "Avionyz is an aviation media platform that delivers real-time market insights, interactive data visualisations and industry news. I joined as founding engineer in Aug 2024 and work across the whole product.",
+    "links": [
+      {
+        "label": "Visit avionyz.com",
+        "url": "https://avionyz.com"
+      }
+    ],
+    "stack": "PostgreSQL, Express.js, React.js, Node.js, AWS (EC2, RDS, ELB, VPC, Route 53, S3, ECS, Lambda, API Gateway), serverless architecture",
+    "resume": [
+      "Built the production platform from scratch as founding engineer: avionyz.com (main site) and cms.avionyz.com (custom CMS), both live with real users.",
+      "Backend on the PERN stack; serverless (AWS Lambda, API Gateway) for the main site, a traditional server setup for the CMS. All content is managed and published through the custom CMS.",
+      "Real-time market-insight dashboards: aviation data streams from private S3 buckets to the frontend; users interact with live graphs.",
+      "Set up and manage the AWS infrastructure: EC2, RDS (PostgreSQL), Elastic Load Balancer, VPC, Route 53, S3, ECS, API Gateway, CloudWatch. Production infrastructure runs at about $73 a month.",
+      "Technical SEO: structured data, Core Web Vitals, server-side rendering. Currently on ad integration and frontend performance."
+    ],
+    "shots": {
+      "desktopAlt": "The avionyz.com home page: the Avionyz logo, the line \"Simplifying Aviation\", and a lead aviation news story with a photo of an airliner.",
+      "mobileAlt": "The avionyz.com home page on a phone, showing the top aviation stories."
+    },
+    "builtHeading": "Four things I built for it. Try each one.",
+    "built": [
+      {
+        "id": "site",
+        "title": "The public site",
+        "body": "avionyz.com runs on AWS Lambda behind API Gateway. Pages are rendered on the server and carry structured data, so they open quickly and search engines can read them.",
+        "note": "The real site, captured on 14 Nov 2026. Scroll inside it, or drag the slider to shrink the window."
+      },
+      {
+        "id": "cms",
+        "title": "The CMS",
+        "body": "cms.avionyz.com is a custom CMS on its own server. Everything on the site is written, managed and published through it.",
+        "note": "A small imitation made for this page. The real CMS is private. Nothing you type leaves your browser."
+      },
+      {
+        "id": "dash",
+        "title": "The market dashboards",
+        "body": "Aviation data streams from private S3 buckets to live graphs that readers can explore.",
+        "note": "Sample numbers, generated in your browser. Move along the line to read a value."
+      },
+      {
+        "id": "cloud",
+        "title": "The infrastructure",
+        "body": "EC2, RDS, load balancing, VPC, Route 53, S3, ECS and CloudWatch. I set it up and manage it, and production runs at about $73 a month.",
+        "note": "A simulation of how serverless works, not live Avionyz traffic. Each square is one function that starts, answers one reader and stops."
+      }
+    ],
+    "now": "Right now I am working on ad integration and frontend performance.",
+    "demo": {
+      "width": "Window width",
+      "headline": "Your headline",
+      "sample": "A new route opens this winter",
+      "publish": "Publish",
+      "draft": "Draft",
+      "live": "Published just now",
+      "few": "Send 20 readers",
+      "many": "Send 300 readers",
+      "idle": "Nobody is here, so nothing is running."
+    }
+  },
+  "rotoai": {
+    "name": "RotoAI",
+    "nameLong": "RotoAI (IIT Delhi)",
+    "summary": "RotoAI (IIT Delhi) is a deep-tech startup building physics-based predictive maintenance and digital twin systems for clients in the Indian space and defence sector. The work is confidential, so I can describe what I do but not show it.",
+    "roles": [
+      {
+        "start": "Apr 2024",
+        "period": "Apr 2024 – Jul 2024",
+        "title": "AI engineer intern",
+        "summary": "Converted MATLAB computational pipelines to Python. Built an ML anomaly-detection module (~97% accuracy) for a government-linked digital twin system, cutting overall runtime by ~40%. Refactored 10k+ lines across four applications to improve modularity.",
+        "bullets": [
+          "Converted MATLAB computational pipelines to Python. Built an ML anomaly-detection module (~97% accuracy) for a government-linked digital twin system, cutting overall runtime by ~40%.",
+          "Refactored 10k+ lines across four applications to improve modularity."
+        ],
+        "stack": "Python, PyQt5, NumPy, SciPy, scikit-learn, Matplotlib",
+        "current": false
+      },
+      {
+        "start": "Apr 2025",
+        "period": "Apr 2025 – Jan 2026",
+        "title": "Software engineer, R&D (full-time, hybrid)",
+        "summary": "Built a multi-sensor data acquisition (DAQ) system for concurrent sampling across 4 channels with synchronised real-time processing. Parallel processing and controlled downsampling cut system overhead by ~30% and diagnostic turnaround by ~40%. Owned the full software product across ML pipeline, desktop application and client deployment, remote and on-site.",
+        "bullets": [
+          "Built a multi-sensor data acquisition (DAQ) system for concurrent sampling across 4 channels with synchronised real-time processing. Parallel processing and controlled downsampling cut system overhead by ~30% and diagnostic turnaround by ~40%.",
+          "Owned the full software product across ML pipeline, desktop application and client deployment, remote and on-site."
+        ],
+        "stack": "Python, PyQt5, NumPy, SciPy, Matplotlib, JavaScript, React, Electron.js",
+        "current": false
+      },
+      {
+        "start": "Jan 2026",
+        "period": "Jan 2026 – present",
+        "title": "AI-ML engineer",
+        "summary": "R&D on a Physics-Informed Neural Network (PINN) based predictive maintenance system. I am responsible for the full pipeline, from data ingestion to the desktop UI.",
+        "bullets": [
+          "R&D on a Physics-Informed Neural Network (PINN) based predictive maintenance system; responsible for the full pipeline: data ingestion, PINN model design and training, digital twin integration, desktop UI layer.",
+          "Built the predictive maintenance desktop application as a compiled Python executable (PyQt5); it processes raw sensor data through trained PINN models to produce digital twin outputs. Deployed to clients in the Indian space and defence sector, under confidentiality.",
+          "Designing an AI vision module that adds object detection to standard CCTV cameras without dedicated AI hardware: model selection, edge inference architecture, hardware integration design.",
+          "Wrote technical proposals for IDEX Drishti government defence challenges and presented solutions at client meetings."
+        ],
+        "stack": "Python, PyTorch, PINNs, PyQt5, NumPy, SciPy, scikit-learn, Matplotlib, React, Electron.js, JavaScript",
+        "current": true
+      }
+    ],
+    "stack": "Python, PyTorch, PINNs, PyQt5, NumPy, SciPy, scikit-learn, Matplotlib, React, Electron.js, JavaScript",
+    "builtHeading": "What I work on",
+    "built": [
+      {
+        "title": "A predictive maintenance app",
+        "body": "A desktop application that runs raw sensor data through trained models and produces digital twin outputs. It is deployed to clients."
+      },
+      {
+        "title": "The models inside it",
+        "body": "Physics-informed neural networks (PINNs). I own the full pipeline, from data ingestion and training to the desktop UI. An earlier anomaly-detection module reached ~97% accuracy."
+      },
+      {
+        "title": "A four-channel sensor system",
+        "body": "It samples four channels at once and processes them in real time. System overhead fell by ~30% and diagnostic turnaround by ~40%."
+      },
+      {
+        "title": "Object detection for ordinary CCTV",
+        "body": "In design now: a vision module that works with standard cameras and needs no dedicated AI hardware."
+      }
+    ],
+    "rolesHeading": "My roles there",
+    "stages": [
+      {
+        "title": "AI engineer intern",
+        "period": "Apr 2024 – Jul 2024",
+        "shows": "One sensor, and a detector that knows what normal looks like.",
+        "body": "I built the anomaly detection for a government-linked digital twin system and moved its MATLAB pipelines to Python.",
+        "numbers": [
+          [
+            "~97%",
+            "detection accuracy"
+          ],
+          [
+            "~40%",
+            "less runtime"
+          ],
+          [
+            "10k+",
+            "lines refactored"
+          ]
+        ]
+      },
+      {
+        "title": "Software engineer, R&D",
+        "period": "Apr 2025 – Jan 2026",
+        "shows": "Four sensors, sampled together.",
+        "body": "I built a data acquisition system that samples four channels at once and processes them in real time, and owned the software through to client deployment.",
+        "numbers": [
+          [
+            "4",
+            "channels at once"
+          ],
+          [
+            "~30%",
+            "less system overhead"
+          ],
+          [
+            "~40%",
+            "faster diagnostics"
+          ]
+        ]
+      },
+      {
+        "title": "AI-ML engineer",
+        "period": "Jan 2026 – present",
+        "shows": "A healthy twin runs beside the machine, so any drift shows.",
+        "body": "I work on physics-informed neural networks for predictive maintenance, from raw sensor data to the desktop app that clients in the Indian space and defence sector use. I am also designing object detection for ordinary CCTV cameras.",
+        "numbers": []
+      }
+    ],
+    "demo": {
+      "slider": "Loose weight on the disc",
+      "state": "Condition",
+      "gap": "Drift from the healthy twin",
+      "caption": "Drag the machine to look around it, or tap it to knock the shaft. It is simulated and modelled for this page. It is not RotoAI code, data or a client’s machine.",
+      "alt": "A 3D model of a turning rotor with three bladed discs, two bearings, a motor and four sensor probes. Adding weight makes the shaft whirl and glow amber."
+    }
+  },
+  "projects": {
+    "heading": "Projects you can poke at",
+    "rows": [
+      {
+        "name": "Global Climate Dependency Analysis",
+        "kind": "Climate data analysis",
+        "what": "50+ years of climate data across 70 countries; correlations between temperature, CO2 emissions and precipitation.",
+        "stack": "Python, Pandas, Matplotlib",
+        "result": "Honourable mention, NASA Pale Blue Dot Challenge 2024, among 1,000+ global participants",
+        "demo": "climate",
+        "try": "Drag across the years. This plots public data for the whole planet; the project covered 70 countries."
+      },
+      {
+        "name": "Ghoomo India",
+        "kind": "RAG travel itinerary engine",
+        "what": "RAG pipeline for personalised itineraries with tuned retrieval and prompts.",
+        "stack": "Python, LangChain, LLMs, ChromaDB, MongoDB",
+        "result": "1st runner-up (2nd of 100 teams), Hack-Utsav 2024",
+        "demo": "trip",
+        "try": "Ask for a trip. This searches 15 short notes written for this page, the way the first half of a RAG system does. No AI writes the answer here."
+      },
+      {
+        "name": "Deceptive-Eye",
+        "kind": "Dark UI pattern detector",
+        "what": "Browser extension that detects dark patterns with supervised ML; 97% classification accuracy on the test set.",
+        "stack": "JavaScript, Python, scikit-learn",
+        "result": "Finalist, top 10 of 1,000+ entries, Dark Pattern Buster Hackathon 2024 (IIT BHU)",
+        "demo": "tricks",
+        "try": "Four tricks are hidden in this made-up checkout. Click the ones you spot."
+      },
+      {
+        "name": "CareerGuide",
+        "kind": "AI skill-building platform",
+        "what": "Roadmap generator that grew into resource aggregation (web scraping, YouTube Data API), a job-market scraper for trending stacks, and a Whisper speech-to-text pipeline with NLP quiz generation.",
+        "stack": "MERN, Python, LLM API, Whisper, NLP, web scraping, YouTube Data API",
+        "result": "EY Techathon 5.0, 2025",
+        "demo": "quiz",
+        "try": "The project turned speech into quizzes. This one is built from my resume, by blanking out a number."
+      },
+      {
+        "name": "Product Analyst",
+        "kind": "Social sentiment and market intelligence engine (major project)",
+        "what": "Sentiment analysis on social data to measure market reception across product categories. A custom SPIT + ASO algorithm reduces LLM API cost without losing output quality.",
+        "stack": "Python, NLP, sentiment analysis, LLM API, custom optimisation algorithms",
+        "result": "",
+        "demo": "mood",
+        "try": "Write a review and watch it being scored. This uses a short word list, not the model from the project."
+      }
+    ],
+    "win": {
+      "name": "ICE Day Hackathon 2025",
+      "result": "Winner, 1st of 20 teams"
+    }
+  },
+  "toolbox": {
+    "heading": "Toolbox",
+    "columns": [
+      {
+        "label": "Full stack",
+        "items": [
+          "React.js",
+          "Next.js",
+          "Node.js",
+          "Express.js",
+          "Electron.js",
+          "PyQt5",
+          "REST APIs",
+          "SEO"
+        ]
+      },
+      {
+        "label": "AI/ML",
+        "items": [
+          "PyTorch",
+          "TensorFlow",
+          "scikit-learn",
+          "LangChain",
+          "PINNs",
+          "RAG",
+          "NLP",
+          "Whisper",
+          "LLM API integration",
+          "Sentiment analysis",
+          "Anomaly detection"
+        ]
+      },
+      {
+        "label": "Data",
+        "items": [
+          "NumPy",
+          "SciPy",
+          "Pandas",
+          "Matplotlib",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "ChromaDB",
+          "Web scraping"
+        ]
+      },
+      {
+        "label": "Cloud",
+        "items": [
+          "AWS (EC2, RDS, ELB, VPC, Route 53, S3, ECS, Lambda, API Gateway, CloudWatch)",
+          "Docker",
+          "Serverless architecture",
+          "Network security",
+          "IAM"
+        ]
+      }
+    ],
+    "languagesLabel": "Languages and tools",
+    "languages": "Python, JavaScript, TypeScript, SQL; Git, GitHub, Figma, Linux"
+  },
+  "background": {
+    "heading": "Background",
+    "items": [
+      {
+        "term": "Education",
+        "lines": [
+          "B.Tech, Computer Science and Engineering, specialisation in Artificial Intelligence in collaboration with IBM.",
+          "IILM University, Greater Noida, 2022 to 2026. Graduated with a CGPA of 8.44."
+        ]
+      },
+      {
+        "term": "Certifications",
+        "lines": [
+          "IBM AI Certification (IBM-ICE badge), 2024.",
+          "Google Product Management (Coursera), 2024."
+        ]
+      },
+      {
+        "term": "Placement committee",
+        "lines": [
+          "Student Placement Committee, IILM University, Oct 2024 to present.",
+          "Coordinated placement communication for 150+ students; ran workshops on Git, GitHub and development practices."
+        ]
+      }
+    ],
+    "resume": {
+      "degree": "B.Tech, Computer Science and Engineering, specialisation in Artificial Intelligence in collaboration with IBM",
+      "school": "IILM University, Greater Noida",
+      "period": "2022 – 2026",
+      "grade": "CGPA 8.44",
+      "certifications": [
+        "IBM AI Certification (IBM-ICE badge), 2024",
+        "Google Product Management (Coursera), 2024"
+      ],
+      "committee": {
+        "title": "Student Placement Committee, IILM University",
+        "period": "Oct 2024 – present",
+        "body": "Coordinated placement communication for 150+ students; ran workshops on Git, GitHub and development practices."
+      }
+    }
+  },
+  "contact": {
+    "heading": "Contact",
+    "sentence": "If you need someone who can work on the product and the model inside it, email me.",
+    "copyLabel": "Copy email address",
+    "copiedLabel": "Email address copied",
+    "copyFailedLabel": "Could not copy. Select the address and copy it by hand."
+  },
+  "resumeSummary": "Full-stack developer and AI/ML engineer. Founding engineer at Avionyz since Aug 2024, working from database to interface to AWS; AI-ML engineer at RotoAI (IIT Delhi), building physics-informed models. B.Tech in Computer Science and Engineering, 2026.",
+  "footer": {
+    "home": {
+      "heading": "Thanks for flying through.",
+      "note": "If something here made you curious, ask me how it works.",
+      "link": "Start the engine again",
+      "href": "/#main"
+    },
+    "other": {
+      "heading": "Thanks for reading.",
+      "note": "The homepage shows the rest of my work, and most of it can be played with.",
+      "link": "Go to the homepage",
+      "href": "/"
+    },
+    "built": "Made with Astro and TypeScript, without a 3D or animation library."
+  },
+  "ownerTodos": [
+    "Confirm the spelling of SPIT + ASO in Product Analyst and what the acronyms stand for.",
+    "Confirm what runs on ECS at Avionyz.",
+    "Set the real domain and hosting (SITE_URL in astro.config.mjs).",
+    "Supply an updated resume PDF if you want a download link.",
+    "Read the three blog posts and the notes on 15 places: they are drafts written for you."
+  ],
+  "story": [
+    {
+      "id": "backend",
+      "tag": "Backend",
+      "half": "Full stack",
+      "heading": "You open a page. A server has to answer.",
+      "body": "A program has to find what you asked for and send it back. I write those programs with Node.js and Express on PostgreSQL, and I run the AWS setup they live on.",
+      "readout": "Your visit to this page, measured just now"
+    },
+    {
+      "id": "frontend",
+      "tag": "Frontend",
+      "half": "Full stack",
+      "heading": "Then the page has to draw itself.",
+      "body": "I build what you see and touch in React: public sites, dashboards and the tools behind them. This is avionyz.com, the aviation platform I work on.",
+      "readout": "What this page is made of"
+    },
+    {
+      "id": "data",
+      "tag": "Data",
+      "half": "AI/ML",
+      "heading": "Now live data starts arriving.",
+      "body": "At RotoAI I built a system that reads four sensor channels at once and processes them in real time. These four are simulated, so go ahead and shake one.",
+      "readout": "Read from the last second of signal",
+      "button": "Shake channel 3"
+    },
+    {
+      "id": "model",
+      "tag": "Model",
+      "half": "AI/ML",
+      "heading": "And a model has to make sense of it.",
+      "body": "I build neural networks that know some physics, to catch machine trouble early. One is training on this page right now. It gets ten noisy readings and one law of motion, and has to work out the rest.",
+      "readout": "Training in your browser"
+    }
+  ],
+  "terminal": {
+    "heading": "Or ask the terminal",
+    "intro": "It works. Type a command, or pick one. The curl ones call a real JSON API on this site.",
+    "label": "Command",
+    "chips": [
+      "help",
+      "whoami",
+      "projects",
+      "explain docker",
+      "curl /api/profile.json",
+      "email"
+    ]
+  },
+  "match": {
+    "heading": "Does your job match?",
+    "body": "Paste a job description and my toolbox sorts itself around it.",
+    "label": "Job description",
+    "privacy": "Checked inside your browser. Nothing you paste is sent anywhere.",
+    "button": "Check the match",
+    "reset": "Clear",
+    "copy": "Copy this summary",
+    "resting": [
+      "skills.",
+      "The bigger the word, the more of my work it shows up in."
+    ],
+    "filter": "Show what I used in",
+    "all": "Everything",
+    "pick": "Pick any word to see what it is and where I used it.",
+    "samples": [
+      {
+        "label": "Try a full-stack job",
+        "text": "Full-stack developer\n\nYou will build features for our customer platform from database to interface.\n\nWhat we look for:\n- Strong JavaScript or TypeScript, with React and Next.js\n- Node.js and Express, designing REST APIs\n- PostgreSQL or MySQL, and some Redis\n- AWS (Lambda, S3, EC2) and Docker\n- Git, and an eye for SEO and page speed\n- Kubernetes is a plus"
+      },
+      {
+        "label": "Try an AI/ML job",
+        "text": "Machine learning engineer\n\nYou will take models from raw data to production.\n\nWhat we look for:\n- Python with NumPy, Pandas and scikit-learn\n- Deep learning in PyTorch or TensorFlow\n- Time series and anomaly detection on sensor data\n- Experience with LLMs, RAG and LangChain\n- SQL, Docker and AWS\n- MLflow or Airflow is a plus"
+      }
+    ]
+  },
+  "blog": {
+    "heading": "Blog",
+    "intro": "Short experiments on the ideas I work with. You can play with every one of them.",
+    "all": "All posts",
+    "title": "Blog: Abhijeet Kumar",
+    "description": "Interactive posts by Abhijeet Kumar on machine monitoring, physics-informed models and sensor data."
+  },
+  "resumeHeading": "Projects and competitions"
+}

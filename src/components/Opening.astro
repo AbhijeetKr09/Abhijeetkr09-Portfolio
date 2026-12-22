@@ -1,0 +1,157 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import site from '../content/site.json';
+
+const { hero } = site;
+---
+
+<section class="opening" data-opening aria-labelledby="opening-h">
+  <div class="stage" data-stage>
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap intro" data-intro>
+      <div class="text">
+        <h1 id="opening-h">{hero.lines[0]}<br />{hero.lines[1]}</h1>
+        <p class="lead">
+          {hero.intro.before}<a href={hero.intro.link.url}>{hero.intro.link.label}</a>{hero.intro.after}
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#statement" data-start>{hero.start}</a>
+          <a class="btn" href="/resume">{hero.resume}</a>
+        </div>
+      </div>
+    </div>
+    <p class="speed" aria-hidden="true"><span class="muted">{hero.speed}</span> <b data-speed>0%</b></p>
+    <div class="wrap through" id="statement">
+      <p data-statement>{hero.statement.split(' ').map((w) => <Fragment><span>{w}</span>{' '}</Fragment>)}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startOpening } from '../live/opening';
+  startOpening(document.querySelector<HTMLElement>('[data-opening]')!);
+</script>
+
+<style>
+  .opening {
+    --stage: calc(100svh - var(--bar));
+    position: relative;
+  }
+
+  .stage {
+    position: relative;
+    overflow: hidden;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: var(--stage);
+  }
+
+  .intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--stage);
+  }
+
+  h1 {
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--pad));
+    line-height: 1;
+  }
+
+  .lead {
+    max-width: 27em;
+    margin-top: var(--s3);
+    font-size: var(--step-3);
+    line-height: 1.45;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s4);
+  }
+
+  .speed {
+    display: none;
+    position: absolute;
+    right: var(--pad);
+    bottom: var(--s2);
+    padding: 0.2rem 0.6rem;
+    background: var(--ground);
+    font-size: var(--step-0);
+  }
+
+  .speed b {
+    display: inline-block;
+    min-width: 4ch;
+    color: var(--amber);
+    font-family: var(--font-code);
+    font-weight: 400;
+    text-align: right;
+  }
+
+  .through {
+    padding-block: var(--section);
+  }
+
+  .through p {
+    max-width: 17em;
+    font-size: var(--step-6);
+    font-stretch: 92%;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  /* With motion: the stage is pinned while the scroll works the throttle */
+  .opening:global(.is-live) {
+    height: 380svh;
+  }
+
+  .is-live .stage {
+    position: sticky;
+    top: var(--bar);
+    height: var(--stage);
+  }
+
+  .is-live .speed {
+    display: block;
+  }
+
+  .is-live .through {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding-block: 0;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .is-live .through span {
+    opacity: 0;
+  }
+
+  @media (max-width: 59.99em) {
+    .intro {
+      align-items: flex-start;
+      padding-top: var(--s5);
+    }
+
+    .actions {
+      gap: var(--s1);
+    }
+
+    .actions .btn {
+      padding-inline: 1rem;
+    }
+  }
+</style>

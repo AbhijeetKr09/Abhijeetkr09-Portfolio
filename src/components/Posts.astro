@@ -1,0 +1,107 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import { getCollection } from 'astro:content';
+
+interface Props {
+  level: 'h2' | 'h3';
+}
+const { level: Title } = Astro.props;
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<ul class="posts">
+  {
+    posts.map((p) => (
+      <li data-post>
+        <div>
+          <Title class="title">
+            <a href={`/blog/${p.id}`}>{p.data.title}</a>
+          </Title>
+          <p>{p.data.description}</p>
+          <p class="date muted">
+            <time datetime={p.data.date.toISOString().slice(0, 10)}>{day(p.data.date)}</time>
+          </p>
+        </div>
+        {p.data.demo && <canvas data-preview={p.data.demo} aria-hidden="true" />}
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  import { startPreview } from '../live/previews';
+  document.querySelectorAll<HTMLElement>('[data-post]:has(canvas)').forEach(startPreview);
+</script>
+
+<style>
+  li {
+    position: relative;
+    display: grid;
+    gap: var(--s3) var(--gap);
+    padding-block: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+
+  li > * {
+    min-width: 0;
+  }
+
+  .title {
+    font-size: var(--step-5);
+    font-stretch: 92%;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .title a {
+    text-decoration: none;
+    background: linear-gradient(var(--amber), var(--amber)) 0 100% / 0 3px no-repeat;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* the whole row is the link */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover .title a {
+    background-size: 100% 3px;
+  }
+
+  .title + p {
+    max-width: 30em;
+    margin-top: var(--s2);
+  }
+
+  .date {
+    margin-top: var(--s1);
+    font-size: var(--step-0);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 10rem;
+  }
+
+  @media (min-width: 60em) {
+    li {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+
+    canvas {
+      height: 12rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .title a {
+      transition: none;
+    }
+  }
+</style>

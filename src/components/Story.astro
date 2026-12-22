@@ -1,0 +1,286 @@
+---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
+import { Image } from 'astro:assets';
+import site from '../content/site.json';
+import shot from '../assets/avionyz-home.png';
+
+const { story } = site;
+// Live values, filled in by src/live/story.ts
+const facts: Record<string, [label: string, key: string][]> = {
+  backend: [
+    ['Server answered in', 'answered'],
+    ['Page ready in', 'ready'],
+    ['HTML sent', 'html'],
+  ],
+  frontend: [
+    ['Pieces on the page', 'elements'],
+    ['JavaScript sent', 'js'],
+    ['How much the page jumped', 'shift'],
+  ],
+  data: [
+    ['Samples read', 'samples'],
+    ['Channel 3', 'rough'],
+  ],
+  model: [
+    ['Training steps', 'epoch'],
+    ['Error on the readings', 'data-error'],
+    ['Error on the physics', 'physics-error'],
+  ],
+};
+---
+
+<section class="story" id="story" aria-label="What I do, as one page load">
+  <div class="stage">
+    <div class="view" aria-hidden="true">
+      <canvas></canvas>
+      <Image class="real" src={shot} alt="" widths={[784]} format="webp" quality={80} loading="eager" data-shot />
+    </div>
+    <ol class="rail" data-rail aria-label="Chapters">
+      {
+        story.map((c) => (
+          <li>
+            <a href={`#${c.id}`}>{c.tag}</a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="steps wrap">
+    {
+      story.map((c, i) => (
+        <div class:list={['step', { 'is-active': i === 0 }]} data-step id={c.id}>
+          <div class="text">
+            <p class="tag">
+              <b>{c.half}</b> <span class="muted">{c.tag}</span>
+            </p>
+            <h2>{c.heading}</h2>
+            <p>{c.body}</p>
+            <div class="proof">
+              <p class="caption muted">{c.readout}</p>
+              <dl class="live">
+                {facts[c.id].map(([label, key]) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd data-out={key}>...</dd>
+                  </div>
+                ))}
+              </dl>
+              {c.button && (
+                <button class="btn" type="button" data-shake>
+                  {c.button}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { startStory } from '../live/story';
+  startStory(document.querySelector<HTMLElement>('#story')!);
+</script>
+
+<style>
+  .story {
+    --stage: calc(100svh - var(--bar));
+    position: relative;
+  }
+
+  .stage {
+    position: sticky;
+    top: var(--bar);
+    height: var(--stage);
+    overflow: hidden;
+  }
+
+  .view {
+    position: absolute;
+    inset: 0 0 0 38%;
+    container-type: size;
+    mask-image: linear-gradient(to right, transparent, var(--ground) 14%);
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The real screenshot, laid exactly over its character version */
+  .view :global(.real) {
+    position: absolute;
+    top: 50%;
+    left: 52%;
+    width: min(93.5cqw, 115cqh);
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: top;
+    transform: translate(-50%, -50%);
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+
+  .story[data-scene='1'] .view {
+    mask-image: none;
+  }
+
+  .story[data-scene='1'] :global(.real) {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transition:
+      clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1) 2.2s,
+      opacity 0.1s 2.2s;
+  }
+
+  .rail {
+    position: absolute;
+    right: var(--pad);
+    bottom: var(--s2);
+    display: flex;
+    gap: var(--s3);
+    padding: 0 var(--s2);
+    border-radius: var(--radius);
+    background: var(--ground);
+    font-size: var(--step-0);
+  }
+
+  .rail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .rail a:hover {
+    color: var(--text);
+  }
+
+  .rail a[aria-current] {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+  }
+
+  .steps {
+    position: relative;
+    margin-top: calc(-1 * var(--stage));
+    pointer-events: none;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    min-height: 125svh;
+  }
+
+  .step:last-child {
+    min-height: 115svh;
+  }
+
+  .text {
+    max-width: 33rem;
+    pointer-events: auto;
+  }
+
+  h2 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+  }
+
+  .tag {
+    margin-bottom: var(--s2);
+  }
+
+  .tag b {
+    font-weight: 600;
+  }
+
+  h2 + p {
+    margin-top: var(--s3);
+  }
+
+  .proof {
+    display: none;
+    margin-top: var(--s4);
+  }
+
+  .story:global(.is-live) .proof {
+    display: block;
+  }
+
+  .caption {
+    margin-bottom: var(--s1);
+    font-size: var(--step-0);
+  }
+
+  .proof .btn {
+    margin-top: var(--s3);
+  }
+
+  /* chapters light up as their picture arrives */
+  @media (min-width: 60em) and (prefers-reduced-motion: no-preference) {
+    .story:global(.is-live) .step .text {
+      opacity: 0.12;
+      transform: translateY(1.5rem);
+      transition:
+        opacity 0.5s,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story:global(.is-live) .step:global(.is-active) .text,
+    .story:global(.is-live) .step .text:focus-within {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 59.99em) {
+    .stage {
+      z-index: 2;
+      height: 36svh;
+      border-bottom: 1px solid var(--line);
+      background: var(--ground);
+    }
+
+    .view {
+      inset: 0;
+      mask-image: none;
+    }
+
+    .rail {
+      display: none;
+    }
+
+    .steps {
+      margin-top: 0;
+    }
+
+    .step,
+    .step:last-child {
+      align-items: flex-start;
+      min-height: 85svh;
+      margin-bottom: 0;
+      padding-block: var(--s4) var(--s6);
+    }
+
+    .step {
+      scroll-margin-top: calc(36svh + var(--bar));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story[data-scene='1'] :global(.real) {
+      transition: none;
+    }
+  }
+</style>
