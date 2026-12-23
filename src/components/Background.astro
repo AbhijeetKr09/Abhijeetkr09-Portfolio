@@ -1,12 +1,24 @@
 ---
+// avoid-ai-design-ignore-file: K7
+// reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
 import site from '../content/site.json';
 
 const { background: b } = site;
+const { badge } = b;
 ---
 
 <section id="background" class="about" aria-labelledby="background-h">
   <div class="wrap">
     <h2 id="background-h">{b.heading}</h2>
+    <div class="badge">
+      <img src={badge.image} alt="" width="340" height="340" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      <div>
+        <h3>{badge.title}</h3>
+        <p class="from">Issued by {badge.issuer}, {badge.issued}</p>
+        <p>{badge.body}</p>
+        <a class="btn" href={badge.url}>{badge.link}</a>
+      </div>
+    </div>
     <dl>
       {
         b.items.map((item) => (
@@ -26,6 +38,7 @@ const { background: b } = site;
 
 <style>
   .about {
+    scroll-margin-top: var(--s3);
     padding-bottom: var(--section);
   }
 
@@ -37,8 +50,37 @@ const { background: b } = site;
     font-weight: 600;
   }
 
-  dl {
-    margin-top: var(--s4);
+  .badge {
+    display: grid;
+    align-items: center;
+    gap: var(--s3) var(--gap);
+    margin-block: var(--s4) var(--s5);
+  }
+
+  .badge img {
+    width: clamp(9rem, 20vw, 15rem);
+    height: auto;
+  }
+
+  .badge h3 {
+    max-width: 16em;
+    font-size: var(--step-4);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .badge p {
+    max-width: 38em;
+    margin-top: var(--s1);
+    font-size: var(--step-2);
+  }
+
+  .badge .from {
+    color: var(--amber);
+  }
+
+  .badge .btn {
+    margin-top: var(--s3);
   }
 
   dl > div {
@@ -59,6 +101,12 @@ const { background: b } = site;
 
   dd p {
     max-width: 44em;
+  }
+
+  @media (min-width: 40em) {
+    .badge {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
   }
 
   @media (min-width: 60em) {

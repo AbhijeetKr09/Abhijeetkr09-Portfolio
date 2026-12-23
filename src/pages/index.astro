@@ -12,6 +12,7 @@ import Contact from '../components/Contact.astro';
 import site from '../content/site.json';
 
 const { identity, meta } = site;
+const { badge } = site.background;
 const home = new URL('/', Astro.site).href;
 
 const jsonLd = {
@@ -25,6 +26,12 @@ const jsonLd = {
   sameAs: [identity.linkedin.url, identity.github.url],
   worksFor: { '@type': 'Organization', name: 'RotoAI' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'IILM University' },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: badge.title,
+    url: badge.url,
+    recognizedBy: { '@type': 'Organization', name: badge.issuer },
+  },
   knowsAbout: site.toolbox.columns.map((c) => c.label),
 };
 ---

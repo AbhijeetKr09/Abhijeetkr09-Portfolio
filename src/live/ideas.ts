@@ -66,28 +66,3 @@ export function readMood(text: string) {
   });
   return { parts, mood: Math.tanh(total / 5) };
 }
-
-/* Quiz: find a number in a sentence, blank it out, and invent three believable wrong answers. */
-// (not years, and not names such as Route 53)
-const NUMBER = /(?<![\w.$~]|Route )(?!(?:19|20)\d\d\b)([~$]?)(\d[\d,]*)(k\+|%|\+)?(?![\w.-]*\d|[A-Za-z])/;
-export interface Question {
-  before: string;
-  after: string;
-  answer: string;
-  options: string[];
-}
-export function makeQuestion(sentence: string, rand: () => number = Math.random): Question | null {
-  const m = sentence.match(NUMBER);
-  if (!m || m.index === undefined) return null;
-  const [answer, lead, digits, tail = ''] = m;
-  const n = Number(digits.replace(/,/g, ''));
-  const show = (v: number) => `${lead}${v.toLocaleString('en')}${tail}`;
-  const wrong = new Set<number>();
-  const cap = tail === '%' ? 99 : Infinity;
-  const scales = n < 12 ? [] : [0.35, 0.5, 0.65, 0.8, 1.3, 1.6, 2, 3];
-  const pool = n < 12 ? [1, 2, 3, 4, 5, 6, 8, 10, 12] : scales.map((k) => (n * k > 40 ? Math.round((n * k) / 5) * 5 : Math.round(n * k)));
-  const usable = [...new Set(pool)].filter((v) => v !== n && v > 0 && v <= cap);
-  while (wrong.size < 3 && usable.length) wrong.add(usable.splice(Math.floor(rand() * usable.length), 1)[0]);
-  const options = [n, ...wrong].sort((a, b) => a - b).map(show);
-  return { before: sentence.slice(0, m.index), after: sentence.slice(m.index + answer.length), answer: show(n), options };
-}

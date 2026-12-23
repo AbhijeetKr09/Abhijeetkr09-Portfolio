@@ -2,15 +2,8 @@
 // avoid-ai-design-ignore-file: K7
 // reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
 import site from '../content/site.json';
-import { makeQuestion } from '../live/ideas';
 
-const { projects: p, rotoai } = site;
-
-// Quiz sentences come straight from the resume; the ones without a usable number drop out.
-const lines = [...rotoai.roles.flatMap((r) => r.bullets), ...p.rows.map((r) => (r.result ? `${r.name}: ${r.result}.` : ''))]
-  .flatMap((t) => t.split(/(?<=[a-z\d)%])\.\s+/))
-  .map((t) => t.replace(/\.?$/, '.'))
-  .filter((t) => t.length < 175 && makeQuestion(t));
+const { projects: p } = site;
 const trips = ['Forts and good food', 'Quiet mountains', 'Wildlife', 'A calm beach'];
 const reviews = ['I love this phone. The screen is bright and it is really fast.', 'The battery is not good and the case feels flimsy.', 'It arrived on Tuesday in a brown box.'];
 ---
@@ -29,7 +22,7 @@ const reviews = ['I love this phone. The screen is bright and it is really fast.
               {row.result && <p class="result">{row.result}</p>}
               <p class="stack">{row.stack}</p>
             </div>
-            <div class="demo" data-demo={row.demo} data-lines={row.demo === 'quiz' ? JSON.stringify(lines) : undefined}>
+            <div class="demo" data-demo={row.demo}>
               {row.demo === 'climate' && (
                 <>
                   <div class="readout">
@@ -86,11 +79,26 @@ const reviews = ['I love this phone. The screen is bright and it is really fast.
               )}
               {row.demo === 'quiz' && (
                 <>
-                  <p class="question" data-question />
-                  <div class="options" data-options />
-                  <div class="tally">
-                    <p data-said role="status" />
-                    <button class="btn" type="button" data-next hidden>Next question</button>
+                  <div class="panel" data-test>
+                    <div class="steps">
+                      <p data-step />
+                      <span aria-hidden="true" data-marks />
+                    </div>
+                    <p class="question" data-question tabindex="-1" />
+                    <div class="options" data-options />
+                    <div class="tally">
+                      <p data-said role="status" />
+                      <button class="btn" type="button" data-next />
+                    </div>
+                  </div>
+                  <div class="panel" data-result hidden>
+                    <h4 data-score tabindex="-1" />
+                    <p data-lead />
+                    <ol class="route" data-route />
+                    <div class="tally">
+                      <button class="btn" type="button" data-again>Start again</button>
+                      <a class="btn" href={`mailto:${site.identity.email}`}>Email me</a>
+                    </div>
                   </div>
                 </>
               )}
@@ -165,6 +173,11 @@ const reviews = ['I love this phone. The screen is bright and it is really fast.
   .tricks :focus-visible,
   .quiz :focus-visible {
     outline-color: var(--deep);
+  }
+
+  /* Text that only takes focus from the script, so screen readers land on it */
+  .quiz [tabindex='-1']:focus-visible {
+    outline-color: transparent;
   }
 
   .card > * {
@@ -463,49 +476,71 @@ const reviews = ['I love this phone. The screen is bright and it is really fast.
   }
 
   /* Quiz */
+  .panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .steps span {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .steps :global(i) {
+    width: clamp(1rem, 4vw, 1.75rem);
+    height: 0.6rem;
+    border: 1px solid var(--deep);
+  }
+
+  .steps :global(.is-known) {
+    background: var(--deep);
+  }
+
+  .steps :global(.is-missed) {
+    background: var(--amber);
+  }
+
   .question {
     max-width: none;
     font-size: var(--step-4);
     font-weight: 600;
     letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
-
-  .question :global(mark) {
-    display: inline-block;
-    min-width: 2.2em;
-    border-bottom: 3px solid var(--deep);
-    background: transparent;
-    color: var(--deep);
-    line-height: 1.05;
-    text-align: center;
-  }
-
-  .question :global(mark.is-in) {
-    padding-inline: 0.2em;
-    background: var(--deep);
-    color: var(--amber);
+    line-height: 1.2;
   }
 
   .options {
     display: grid;
     flex: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s1);
-    margin-top: var(--s2);
   }
 
   .options :global(button) {
-    min-height: 4rem;
+    min-height: 3.25rem;
+    padding: 0.5rem var(--s2);
     border: 1px solid var(--deep);
     border-radius: var(--radius);
     background: transparent;
     color: var(--deep);
     font: inherit;
-    font-size: var(--step-5);
-    font-stretch: 92%;
+    font-size: var(--step-2);
     font-weight: 600;
-    letter-spacing: -0.035em;
+    line-height: 1.3;
+    text-align: left;
     cursor: pointer;
   }
 
@@ -521,6 +556,103 @@ const reviews = ['I love this phone. The screen is bright and it is really fast.
 
   .options :global(.is-wrong) {
     text-decoration: line-through;
+  }
+
+  .quiz .tally {
+    min-height: 4.75rem;
+  }
+
+  @media (min-width: 40em) {
+    .quiz .tally {
+      flex-wrap: nowrap;
+    }
+  }
+
+  .quiz .tally .btn {
+    flex-shrink: 0;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: var(--step-5);
+    font-stretch: 92%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  /* The route: one line down the side, one mark per stop */
+  .route {
+    display: grid;
+    flex: 1;
+  }
+
+  .route :global(li) {
+    position: relative;
+    display: grid;
+    align-content: center;
+    padding-left: 2.25rem;
+  }
+
+  .route :global(li::before) {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0.5rem;
+    width: 2px;
+    background: var(--deep);
+  }
+
+  .route :global(li:first-child::before) {
+    top: 50%;
+  }
+
+  .route :global(li:last-child::before) {
+    bottom: 50%;
+  }
+
+  .route :global(li::after) {
+    content: '';
+    position: absolute;
+    top: calc(50% - 0.5625rem);
+    left: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--deep);
+    border-radius: 50%;
+    background: var(--sky);
+  }
+
+  .route :global(.is-missed::after) {
+    background: var(--amber);
+  }
+
+  .route :global(.is-seen::after) {
+    background: var(--deep);
+  }
+
+  .route :global(a) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: center;
+    justify-content: space-between;
+    gap: 0 var(--s2);
+    min-height: 3.25rem;
+    color: var(--deep);
+    font-size: var(--step-0);
+    text-decoration: none;
+  }
+
+  .route :global(b) {
+    flex: 1 0 100%;
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .route :global(a:hover b) {
+    text-decoration-thickness: 2px;
   }
 
   /* Reviews */

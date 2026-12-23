@@ -29,7 +29,7 @@ Only the opening, the story and the footer, which closes the loop, use character
 
 - Each one shows something the owner built. Experiments on ideas belong on the blog.
 - Never show fake code, fake logs or fake output. Simulated data says so next to it. RotoAI demos say they are not RotoAI code or data.
-- The climate demo uses public NASA and NOAA figures (`src/content/climate.ts`). The quiz blanks numbers out of the resume text. "Used in" is found in `site.json`, never typed by hand.
+- The climate demo uses public NASA and NOAA figures (`src/content/climate.ts`). The quiz asks five questions about me and ends in a route through the site (`src/content/quiz.ts`); every answer must be stated on the page its stop links to. "Used in" is found in `site.json`, never typed by hand.
 - Skills that are not on the resume are listed openly in a job match. No percentage score. Nothing leaves the browser.
 - Write one text for everybody: short, concrete, with the real tool names. Never sort visitors into technical and non-technical.
 

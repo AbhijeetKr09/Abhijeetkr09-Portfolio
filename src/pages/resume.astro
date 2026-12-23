@@ -7,6 +7,7 @@ import site from '../content/site.json';
 const { identity, meta, rotoai, projects, toolbox, background } = site;
 const roles = [...rotoai.roles].reverse();
 const edu = background.resume;
+const { badge } = background;
 ---
 
 <Base title={meta.resumeTitle} description={meta.resumeDescription} path="/resume">
@@ -48,7 +49,7 @@ const edu = background.resume;
     </section>
 
     <section aria-labelledby="r-proj">
-      <h2 id="r-proj">{site.resumeHeading}</h2>
+      <h2 id="r-proj" class="stop">{site.resumeHeading}</h2>
       {
         projects.rows.map((row) => (
           <div class="entry">
@@ -102,6 +103,9 @@ const edu = background.resume;
       <div class="entry">
         <h3>Certifications</h3>
         <ul class="points">
+          <li>
+            {badge.issuer} {badge.title}, {badge.issued}: {badge.short}. <a href={badge.url}>{badge.link}</a>
+          </li>
           {edu.certifications.map((c) => <li>{c}</li>)}
         </ul>
       </div>
@@ -146,6 +150,10 @@ const edu = background.resume;
     font-size: var(--step-3);
     letter-spacing: -0.012em;
     line-height: 1.2;
+  }
+
+  .stop {
+    scroll-margin-top: var(--s3);
   }
 
   h3 {

@@ -4,8 +4,8 @@
     "description": "Abhijeet Kumar is a full-stack developer and AI/ML engineer. React, Node.js, PostgreSQL and AWS on the web side; AI-ML engineer at RotoAI (IIT Delhi).",
     "resumeTitle": "Resume: Abhijeet Kumar",
     "resumeDescription": "Resume of Abhijeet Kumar: full-stack developer, and AI-ML engineer at RotoAI (IIT Delhi).",
-    "updated": "2026-12-22",
-    "updatedLabel": "22 Dec 2026"
+    "updated": "2026-12-24",
+    "updatedLabel": "24 Dec 2026"
   },
   "identity": {
     "name": "Abhijeet Kumar",
@@ -262,7 +262,7 @@
         "stack": "MERN, Python, LLM API, Whisper, NLP, web scraping, YouTube Data API",
         "result": "EY Techathon 5.0, 2025",
         "demo": "quiz",
-        "try": "The project turned speech into quizzes. This one is built from my resume, by blanking out a number."
+        "try": "CareerGuide made learning roadmaps and quizzes. This small version is about me. Its questions are fixed, so no AI runs here, and your answers stay in your browser."
       },
       {
         "name": "Product Analyst",
@@ -342,6 +342,16 @@
   },
   "background": {
     "heading": "Background",
+    "badge": {
+      "title": "Artificial Intelligence & Machine Learning Graduate",
+      "issuer": "IBM",
+      "issued": "30 June 2026",
+      "body": "IBM's badge for completing the four-year AI and machine learning coursework in my degree: 450 hours of classes, labs and industry projects.",
+      "short": "450 hours of classes, labs and industry projects across the four-year degree",
+      "link": "Verify on Credly",
+      "url": "https://www.credly.com/badges/79a9564b-1739-44a8-ab00-9b67b2b99888",
+      "image": "https://images.credly.com/size/340x340/images/0c51c4f1-ef0b-4c3a-b55e-5a85f82ac882/iCAT_Graduate_Artificial_Intel_Mach_Learn.png"
+    },
     "items": [
       {
         "term": "Education",

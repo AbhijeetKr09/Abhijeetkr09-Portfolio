@@ -1,7 +1,8 @@
 // The project deck: one working demo per project, and cards that stack as they scroll.
 import { FIRST, co2, temperature } from '../content/climate';
+import { quiz as items } from '../content/quiz';
 import { loop, sharp, still, tokens } from './canvas';
-import { correlation, findPlaces, makeQuestion, readMood } from './ideas';
+import { correlation, findPlaces, readMood } from './ideas';
 
 export function startProjects(root: HTMLElement) {
   root.classList.add('is-live');
@@ -42,7 +43,8 @@ function stack(root: HTMLElement) {
     const i = cards.indexOf(card);
     const first = cards[0].parentElement!.getBoundingClientRect().top + scrollY;
     const step = card.offsetHeight + parseFloat(getComputedStyle(root).rowGap || '0');
-    scrollTo(0, first + i * step - parseFloat(getComputedStyle(card).top));
+    // after the browser's own scroll to the focused element, which would undo this one
+    requestAnimationFrame(() => scrollTo(0, first + i * step - parseFloat(getComputedStyle(card).top)));
   });
 }
 
@@ -177,45 +179,122 @@ function tricks(el: HTMLElement) {
   }, 1000);
 }
 
+/** Five questions, then a route through the site that starts with whatever was missed. */
 function quiz(el: HTMLElement) {
-  const lines: string[] = JSON.parse(el.dataset.lines!);
-  const text = el.querySelector<HTMLElement>('[data-question]')!;
-  const options = el.querySelector<HTMLElement>('[data-options]')!;
-  const said = el.querySelector<HTMLElement>('[data-said]')!;
-  const next = el.querySelector<HTMLButtonElement>('[data-next]')!;
-  let at = 0;
-  const ask = (focus = false) => {
-    const q = makeQuestion(lines[at++ % lines.length])!;
-    const blank = document.createElement('mark');
-    blank.textContent = '?';
-    text.replaceChildren(q.before, blank, q.after);
+  const $ = <T extends HTMLElement>(n: string) => el.querySelector<T>(`[data-${n}]`)!;
+  const [test, result, text, options, said, next] = [$('test'), $('result'), $('question'), $('options'), $('said'), $<HTMLButtonElement>('next')];
+  const KEY = 'route';
+  const make = (tag: string, words = '', name = '') => {
+    const e = document.createElement(tag);
+    e.textContent = words;
+    e.className = name;
+    return e;
+  };
+  let known: boolean[] = [];
+  let seen = new Set<number>();
+  // kept for this tab only, so the route is still here after visiting a stop on another page
+  const save = () => {
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify([known, [...seen]]));
+    } catch {}
+  };
+
+  const ask = (focus: boolean) => {
+    const at = known.length;
+    const q = items[at];
+    test.hidden = false;
+    result.hidden = true;
+    $('step').textContent = `Question ${at + 1} of ${items.length}`;
+    const marks = items.map((_, i) => make('i', '', i < at ? (known[i] ? 'is-known' : 'is-missed') : ''));
+    $('marks').replaceChildren(...marks);
+    text.textContent = q.ask;
     said.textContent = '';
-    next.hidden = true;
+    next.textContent = 'Skip to the roadmap';
+    next.onclick = () => finish(true);
     options.replaceChildren(
-      ...q.options.map((o) => {
-        const b = document.createElement('button');
+      ...[...q.options, 'Not sure'].map((o, i) => {
+        const b = make('button', o) as HTMLButtonElement;
         b.type = 'button';
-        b.textContent = o;
-        b.addEventListener('click', () => {
-          const right = o === q.answer;
-          blank.textContent = q.answer;
-          blank.classList.add('is-in');
-          options.querySelectorAll('button').forEach((x) => {
-            x.disabled = true;
-            x.classList.toggle('is-right', x.textContent === q.answer);
-            x.classList.toggle('is-wrong', x === b && !right);
+        b.onclick = () => {
+          const right = i === q.right;
+          known.push(right);
+          marks[at].className = right ? 'is-known' : 'is-missed';
+          [...options.children].forEach((x, j) => {
+            (x as HTMLButtonElement).disabled = true;
+            x.classList.toggle('is-right', j === q.right);
+            x.classList.toggle('is-wrong', j === i && !right && i < q.options.length);
           });
-          said.textContent = right ? 'Right.' : `It was ${q.answer}.`;
-          next.hidden = false;
+          said.textContent = `${right ? 'Right. ' : i < q.options.length ? 'Not that one. ' : ''}${q.fact}`;
+          const last = known.length === items.length;
+          next.textContent = last ? 'See your roadmap' : 'Next question';
+          next.onclick = () => (last ? finish(true) : ask(true));
           next.focus({ preventScroll: true });
-        });
+        };
         return b;
       }),
     );
-    if (focus) options.querySelector('button')!.focus({ preventScroll: true });
+    if (focus) text.focus({ preventScroll: true });
   };
-  next.addEventListener('click', () => ask(true));
-  ask();
+
+  const finish = (fresh: boolean) => {
+    const skipped = !known.length;
+    const got = known.filter(Boolean).length;
+    const left = items.length - got;
+    test.hidden = true;
+    result.hidden = false;
+    $('score').textContent = skipped ? 'The whole route' : `${got} of ${items.length}`;
+    $('lead').textContent = skipped
+      ? 'Five stops. Each one answers something interviewers ask.'
+      : left
+        ? `Your roadmap starts with the ${['', 'one', 'two', 'three', 'four', 'five'][left]} you have not seen yet.`
+        : 'You already know the basics, so the next question can be yours.';
+    // missed stops first, in the order they were asked
+    const order = items.map((_, i) => i).sort((a, b) => Number(!!known[a]) - Number(!!known[b]));
+    $('route').replaceChildren(
+      ...order.map((i, n) => {
+        const { title, where, href } = items[i].stop;
+        const li = make('li', '', known[i] ? 'is-known' : 'is-missed');
+        const a = make('a') as HTMLAnchorElement;
+        const state = make('span', known[i] ? 'You knew this' : 'To see');
+        const mark = () => {
+          li.classList.add('is-seen');
+          state.textContent = 'Visited';
+        };
+        if (seen.has(i)) mark();
+        a.href = href;
+        a.append(make('b', title), make('span', where), state);
+        a.addEventListener('click', () => {
+          seen.add(i);
+          mark();
+          save();
+        });
+        li.append(a);
+        if (fresh && !still.matches)
+          li.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 380, delay: n * 130, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+        return li;
+      }),
+    );
+    save();
+    if (fresh) $('score').focus({ preventScroll: true });
+  };
+
+  $('again').addEventListener('click', () => {
+    known = [];
+    seen = new Set();
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch {}
+    ask(true);
+  });
+  try {
+    const old = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
+    if (old) {
+      known = old[0];
+      seen = new Set(old[1]);
+      return finish(false);
+    }
+  } catch {}
+  ask(false);
 }
 
 function mood(el: HTMLElement) {
