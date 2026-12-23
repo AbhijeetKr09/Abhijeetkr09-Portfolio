@@ -75,7 +75,7 @@
     "built": [
       {
         "id": "form",
-        "title": "From form to page",
+        "title": "Form to page",
         "body": "Someone types, an API checks it, a database keeps it and the page shows it. I build that loop with React, Node.js, Express and PostgreSQL, and render pages on the server so they open quickly and search engines can read them.",
         "note": "A small imitation made for this page. Nothing you type leaves your browser."
       },
@@ -87,7 +87,7 @@
       },
       {
         "id": "cloud",
-        "title": "Cloud infrastructure",
+        "title": "Cloud setup",
         "body": "With AWS Lambda and API Gateway, code runs only when somebody asks for it. I also work with EC2, RDS, load balancing, VPC, Route 53, S3, ECS and CloudWatch.",
         "note": "A simulation of how serverless works, not live traffic. Each square is one function that starts, answers one visitor and stops."
       }
