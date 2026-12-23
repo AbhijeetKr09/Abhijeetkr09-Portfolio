@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import site from '../content/site.json';
 
-const { identity, meta, avionyz, rotoai, projects, toolbox, background } = site;
+const { identity, meta, rotoai, projects, toolbox, background } = site;
 const roles = [...rotoai.roles].reverse();
 const edu = background.resume;
 ---
@@ -26,18 +26,6 @@ const edu = background.resume;
 
     <section aria-labelledby="r-exp">
       <h2 id="r-exp">Experience</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>{avionyz.name}, {avionyz.role}</h3>
-          <p class="when">{avionyz.periodShort}</p>
-        </div>
-        <p>{avionyz.summary.split('. ')[0]}.</p>
-        <ul class="points">
-          {avionyz.resume.map((line) => <li>{line}</li>)}
-        </ul>
-        <p class="stack">Stack: {avionyz.stack}.</p>
-      </div>
 
       {
         roles.map((role) => (

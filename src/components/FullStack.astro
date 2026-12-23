@@ -1,30 +1,24 @@
 ---
 // avoid-ai-design-ignore-file: K7
 // reason: the focus ring is global (:focus-visible in src/styles/base.css); scripts/checks.sh runs K7 on the built pages.
-import { Image } from 'astro:assets';
 import site from '../content/site.json';
-import desktopShot from '../assets/avionyz-home.png';
-import mobileShot from '../assets/avionyz-mobile.png';
 
-const a = site.avionyz;
+const a = site.fullstack;
 const d = a.demo;
 ---
 
-<section id="avionyz" class="section" aria-labelledby="avionyz-h">
+<section id="fullstack" class="section" aria-labelledby="fullstack-h">
   <div class="wrap">
     <header>
-      <h2 id="avionyz-h">{a.name}</h2>
+      <h2 id="fullstack-h">{a.name}</h2>
       <div>
         <p class="lede">{a.summary}</p>
-        <p class="meta">
-          <span class="muted">{a.role}, {a.period}</span>
-          {a.links.map((l) => <a href={l.url}>{l.label}</a>)}
-        </p>
+        <p class="stack muted">{a.stack}</p>
       </div>
     </header>
 
     <h3 class="ask" id="built-h">{a.builtHeading}</h3>
-    <div class="parts" data-avionyz>
+    <div class="parts" data-fullstack>
       <div class="tabs" role="tablist" aria-labelledby="built-h" aria-orientation="vertical">
         {
           a.built.map((b) => (
@@ -48,20 +42,8 @@ const d = a.demo;
               data-idle={d.idle}
             >
               <div class="demo">
-                {b.id === 'site' && (
-                  <>
-                    <div class="window" data-window tabindex="0" role="group" aria-label="avionyz.com, scrollable">
-                      <Image class="wide" src={desktopShot} alt={a.shots.desktopAlt} widths={[480, 784]} sizes="(min-width: 60em) 56vw, 90vw" format="webp" quality={82} />
-                      <Image class="narrow" src={mobileShot} alt={a.shots.mobileAlt} widths={[360, 716]} sizes="24rem" format="webp" quality={82} />
-                    </div>
-                    <label class="range">
-                      <span>{d.width}</span>
-                      <input type="range" min="28" max="100" value="100" />
-                    </label>
-                  </>
-                )}
-                {b.id === 'cms' && (
-                  <div class="cms">
+                {b.id === 'form' && (
+                  <div class="publish">
                     <form autocomplete="off">
                       <label for="headline">{d.headline}</label>
                       <input id="headline" type="text" maxlength="70" value={d.sample} />
@@ -102,13 +84,12 @@ const d = a.demo;
         }
       </div>
     </div>
-    <p class="now">{a.now}</p>
   </div>
 </section>
 
 <script>
-  import { startAvionyz } from '../live/avionyz';
-  startAvionyz(document.querySelector<HTMLElement>('[data-avionyz]')!);
+  import { startFullStack } from '../live/fullstack';
+  startFullStack(document.querySelector<HTMLElement>('[data-fullstack]')!);
 </script>
 
 <style>
@@ -117,20 +98,8 @@ const d = a.demo;
     gap: var(--s3) var(--gap);
   }
 
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 var(--s3);
-    max-width: none;
+  .stack {
     margin-top: var(--s2);
-  }
-
-  .meta a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 600;
   }
 
   .ask {
@@ -150,19 +119,15 @@ const d = a.demo;
 
   /* Without JavaScript every part shows, one after another */
   .tabs,
-  .parts:not(:global(.is-live)) .range,
-  .parts:not(:global(.is-live)) .narrow,
-  .parts:not(:global(.is-live)) .cms,
-  .parts:not(:global(.is-live)) canvas,
-  .parts:not(:global(.is-live)) .value,
-  .parts:not(:global(.is-live)) .send,
+  .parts:not(:global(.is-live)) .demo,
   .parts:not(:global(.is-live)) .note {
     display: none;
   }
 
   .is-live .tabs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--s2);
     align-content: start;
   }
 
@@ -253,49 +218,8 @@ const d = a.demo;
     margin-top: 0;
   }
 
-  /* The site */
-  .window {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    margin-inline: auto;
-    overflow: hidden auto;
-    background: var(--text);
-    overscroll-behavior: auto;
-    scrollbar-color: var(--muted) var(--text);
-  }
-
-  .window :global(img) {
-    width: 100%;
-  }
-
-  .window :global(.narrow),
-  .is-phone :global(.wide) {
-    display: none;
-  }
-
-  .is-phone :global(.narrow) {
-    display: block;
-  }
-
-  .range {
-    display: flex;
-    align-items: center;
-    gap: var(--s2);
-    padding: 0.4rem var(--s2);
-    font-size: var(--step-0);
-  }
-
-  input[type='range'] {
-    flex: 1;
-    min-width: 0;
-    height: 2.75rem;
-    accent-color: var(--amber);
-    cursor: pointer;
-  }
-
-  /* The CMS */
-  .cms {
+  /* The form and the page */
+  .publish {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     height: 100%;
@@ -436,13 +360,8 @@ const d = a.demo;
     font-size: var(--step-1);
   }
 
-  .now {
-    margin-top: var(--s5);
-    font-weight: 600;
-  }
-
   @media (min-width: 48em) {
-    .cms {
+    .publish {
       grid-template: 1fr / minmax(0, 2fr) minmax(0, 3fr);
     }
 

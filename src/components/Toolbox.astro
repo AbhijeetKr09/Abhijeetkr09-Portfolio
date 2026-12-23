@@ -7,7 +7,7 @@ import { usedAt, where } from '../live/match';
 
 const { toolbox: t, match: m } = site;
 const all = skills.map((k) => ({ ...k, at: usedAt(k, site) }));
-const places = ['Avionyz', 'RotoAI', ...site.projects.rows.map((r) => r.name)].filter((p) => all.some((k) => k.at.includes(p)));
+const places = ['Full stack', 'RotoAI', ...site.projects.rows.map((r) => r.name)].filter((p) => all.some((k) => k.at.includes(p)));
 ---
 
 <section id="toolbox" class="section" aria-labelledby="toolbox-h" data-toolbox>

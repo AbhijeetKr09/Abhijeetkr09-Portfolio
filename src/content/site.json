@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Abhijeet Kumar: full-stack developer and AI/ML engineer",
-    "description": "Abhijeet Kumar is a full-stack developer and AI/ML engineer. Founding engineer at Avionyz, an aviation media platform live on AWS, and AI-ML engineer at RotoAI (IIT Delhi).",
+    "description": "Abhijeet Kumar is a full-stack developer and AI/ML engineer. React, Node.js, PostgreSQL and AWS on the web side; AI-ML engineer at RotoAI (IIT Delhi).",
     "resumeTitle": "Resume: Abhijeet Kumar",
-    "resumeDescription": "Resume of Abhijeet Kumar: full stack and cloud engineer at Avionyz, AI-ML engineer at RotoAI (IIT Delhi).",
+    "resumeDescription": "Resume of Abhijeet Kumar: full-stack developer, and AI-ML engineer at RotoAI (IIT Delhi).",
     "updated": "2026-12-22",
     "updatedLabel": "22 Dec 2026"
   },
@@ -21,8 +21,8 @@
   },
   "nav": [
     {
-      "label": "Avionyz",
-      "href": "/#avionyz"
+      "label": "Full stack",
+      "href": "/#fullstack"
     },
     {
       "label": "RotoAI",
@@ -55,79 +55,51 @@
       "AI/ML engineer."
     ],
     "intro": {
-      "before": "I'm Abhijeet Kumar. I work on ",
+      "before": "I'm Abhijeet Kumar. I build web products from the database to the interface, and models that learn to predict machine faults at ",
       "link": {
-        "label": "Avionyz",
-        "url": "https://avionyz.com"
+        "label": "RotoAI",
+        "url": "#rotoai"
       },
-      "after": ", an aviation platform, and at RotoAI (IIT Delhi), where models learn to predict machine faults."
+      "after": " (IIT Delhi)."
     },
     "start": "Start the engine",
     "resume": "Read my resume",
     "speed": "Fan speed",
     "statement": "I build the page, the server behind it, and the model that learns from the data."
   },
-  "avionyz": {
-    "name": "Avionyz",
-    "role": "Full stack and cloud engineer (founding engineer)",
-    "period": "Aug 2024 to present",
-    "periodShort": "Aug 2024 – present",
-    "summary": "Avionyz is an aviation media platform that delivers real-time market insights, interactive data visualisations and industry news. I joined as founding engineer in Aug 2024 and work across the whole product.",
-    "links": [
-      {
-        "label": "Visit avionyz.com",
-        "url": "https://avionyz.com"
-      }
-    ],
-    "stack": "PostgreSQL, Express.js, React.js, Node.js, AWS (EC2, RDS, ELB, VPC, Route 53, S3, ECS, Lambda, API Gateway), serverless architecture",
-    "resume": [
-      "Built the production platform from scratch as founding engineer: avionyz.com (main site) and cms.avionyz.com (custom CMS), both live with real users.",
-      "Backend on the PERN stack; serverless (AWS Lambda, API Gateway) for the main site, a traditional server setup for the CMS. All content is managed and published through the custom CMS.",
-      "Real-time market-insight dashboards: aviation data streams from private S3 buckets to the frontend; users interact with live graphs.",
-      "Set up and manage the AWS infrastructure: EC2, RDS (PostgreSQL), Elastic Load Balancer, VPC, Route 53, S3, ECS, API Gateway, CloudWatch. Production infrastructure runs at about $73 a month.",
-      "Technical SEO: structured data, Core Web Vitals, server-side rendering. Currently on ad integration and frontend performance."
-    ],
-    "shots": {
-      "desktopAlt": "The avionyz.com home page: the Avionyz logo, the line \"Simplifying Aviation\", and a lead aviation news story with a photo of an airliner.",
-      "mobileAlt": "The avionyz.com home page on a phone, showing the top aviation stories."
-    },
-    "builtHeading": "Four things I built for it. Try each one.",
+  "fullstack": {
+    "name": "Full stack and cloud",
+    "summary": "I work on the whole path of a web product: the database, the API, the page people use, and the AWS setup it all runs on.",
+    "stack": "PostgreSQL, Express.js, React.js, Node.js, REST APIs, server-side rendering, technical SEO, AWS (EC2, RDS, ELB, VPC, Route 53, S3, ECS, Lambda, API Gateway, CloudWatch), serverless architecture",
+    "builtHeading": "Three things I work on. Try each one.",
     "built": [
       {
-        "id": "site",
-        "title": "The public site",
-        "body": "avionyz.com runs on AWS Lambda behind API Gateway. Pages are rendered on the server and carry structured data, so they open quickly and search engines can read them.",
-        "note": "The real site, captured on 14 Nov 2026. Scroll inside it, or drag the slider to shrink the window."
-      },
-      {
-        "id": "cms",
-        "title": "The CMS",
-        "body": "cms.avionyz.com is a custom CMS on its own server. Everything on the site is written, managed and published through it.",
-        "note": "A small imitation made for this page. The real CMS is private. Nothing you type leaves your browser."
+        "id": "form",
+        "title": "From form to page",
+        "body": "Someone types, an API checks it, a database keeps it and the page shows it. I build that loop with React, Node.js, Express and PostgreSQL, and render pages on the server so they open quickly and search engines can read them.",
+        "note": "A small imitation made for this page. Nothing you type leaves your browser."
       },
       {
         "id": "dash",
-        "title": "The market dashboards",
-        "body": "Aviation data streams from private S3 buckets to live graphs that readers can explore.",
+        "title": "Live dashboards",
+        "body": "Data goes from storage to a graph in React that people can explore while new values keep arriving.",
         "note": "Sample numbers, generated in your browser. Move along the line to read a value."
       },
       {
         "id": "cloud",
-        "title": "The infrastructure",
-        "body": "EC2, RDS, load balancing, VPC, Route 53, S3, ECS and CloudWatch. I set it up and manage it, and production runs at about $73 a month.",
-        "note": "A simulation of how serverless works, not live Avionyz traffic. Each square is one function that starts, answers one reader and stops."
+        "title": "Cloud infrastructure",
+        "body": "With AWS Lambda and API Gateway, code runs only when somebody asks for it. I also work with EC2, RDS, load balancing, VPC, Route 53, S3, ECS and CloudWatch.",
+        "note": "A simulation of how serverless works, not live traffic. Each square is one function that starts, answers one visitor and stops."
       }
     ],
-    "now": "Right now I am working on ad integration and frontend performance.",
     "demo": {
-      "width": "Window width",
       "headline": "Your headline",
-      "sample": "A new route opens this winter",
+      "sample": "The new version is live today",
       "publish": "Publish",
       "draft": "Draft",
       "live": "Published just now",
-      "few": "Send 20 readers",
-      "many": "Send 300 readers",
+      "few": "Send 20 visitors",
+      "many": "Send 300 visitors",
       "idle": "Nobody is here, so nothing is running."
     }
   },
@@ -320,6 +292,7 @@
           "Electron.js",
           "PyQt5",
           "REST APIs",
+          "Server-side rendering",
           "SEO"
         ]
       },
@@ -415,7 +388,7 @@
     "copiedLabel": "Email address copied",
     "copyFailedLabel": "Could not copy. Select the address and copy it by hand."
   },
-  "resumeSummary": "Full-stack developer and AI/ML engineer. Founding engineer at Avionyz since Aug 2024, working from database to interface to AWS; AI-ML engineer at RotoAI (IIT Delhi), building physics-informed models. B.Tech in Computer Science and Engineering, 2026.",
+  "resumeSummary": "Full-stack developer and AI/ML engineer. I work from database to interface with PostgreSQL, Node.js, React and AWS; at RotoAI (IIT Delhi) I build physics-informed models. B.Tech in Computer Science and Engineering, 2026.",
   "footer": {
     "home": {
       "heading": "Thanks for flying through.",
@@ -433,7 +406,6 @@
   },
   "ownerTodos": [
     "Confirm the spelling of SPIT + ASO in Product Analyst and what the acronyms stand for.",
-    "Confirm what runs on ECS at Avionyz.",
     "Set the real domain and hosting (SITE_URL in astro.config.mjs).",
     "Supply an updated resume PDF if you want a download link.",
     "Read the three blog posts and the notes on 15 places: they are drafts written for you."
@@ -444,7 +416,7 @@
       "tag": "Backend",
       "half": "Full stack",
       "heading": "You open a page. A server has to answer.",
-      "body": "A program has to find what you asked for and send it back. I write those programs with Node.js and Express on PostgreSQL, and I run the AWS setup they live on.",
+      "body": "A program has to find what you asked for and send it back. I write those programs with Node.js and Express on PostgreSQL, and host them on AWS, on servers or serverless.",
       "readout": "Your visit to this page, measured just now"
     },
     {
@@ -452,7 +424,7 @@
       "tag": "Frontend",
       "half": "Full stack",
       "heading": "Then the page has to draw itself.",
-      "body": "I build what you see and touch in React: public sites, dashboards and the tools behind them. This is avionyz.com, the aviation platform I work on.",
+      "body": "I build what you see and touch: sites and dashboards in React, and pages like this one. The picture is this website, a little further down.",
       "readout": "What this page is made of"
     },
     {

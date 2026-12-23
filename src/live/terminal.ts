@@ -12,7 +12,7 @@ const commands = (s: Site): Record<string, { about: string; run: () => Line[] }>
     run: () => Object.entries(commands(s)).map(([name, c]) => `${name.padEnd(12)}${c.about}`),
   },
   whoami: { about: 'who built this', run: () => [`${s.identity.name}. ${s.hero.lines.join(' ')}`, s.resumeSummary] },
-  avionyz: { about: 'the platform I work on', run: () => [s.avionyz.summary, { text: 'Open avionyz.com', href: s.avionyz.links[0].url }] },
+  fullstack: { about: 'the web and cloud work', run: () => [s.fullstack.summary, s.fullstack.stack] },
   rotoai: { about: 'the ML work', run: () => [s.rotoai.summary, ...s.rotoai.built.map((b) => `  ${b.title}`)] },
   projects: {
     about: 'projects and competitions',
@@ -21,10 +21,7 @@ const commands = (s: Site): Record<string, { about: string; run: () => Line[] }>
   stack: { about: 'what I work with', run: () => s.toolbox.columns.map((c) => `${c.label}\n  ${c.items.join(', ')}`) },
   'git log': {
     about: 'work history, newest first',
-    run: () => [
-      `${s.avionyz.periodShort}\n  ${s.avionyz.name}, ${s.avionyz.role}`,
-      ...[...s.rotoai.roles].reverse().map((r) => `${r.period}\n  RotoAI, ${r.title}`),
-    ],
+    run: () => [...s.rotoai.roles].reverse().map((r) => `${r.period}\n  RotoAI, ${r.title}`),
   },
   'explain ...': { about: 'what a skill is, and where I used it', run: () => explain('', s) },
   'curl ...': { about: 'call the JSON API', run: () => ['Try: curl /api/index.json'] },

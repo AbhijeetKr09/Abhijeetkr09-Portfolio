@@ -4,10 +4,10 @@
 import site from '../content/site.json';
 import { makeQuestion } from '../live/ideas';
 
-const { projects: p, avionyz, rotoai } = site;
+const { projects: p, rotoai } = site;
 
 // Quiz sentences come straight from the resume; the ones without a usable number drop out.
-const lines = [avionyz.resume[3], ...rotoai.roles.flatMap((r) => r.bullets), ...p.rows.map((r) => (r.result ? `${r.name}: ${r.result}.` : ''))]
+const lines = [...rotoai.roles.flatMap((r) => r.bullets), ...p.rows.map((r) => (r.result ? `${r.name}: ${r.result}.` : ''))]
   .flatMap((t) => t.split(/(?<=[a-z\d)%])\.\s+/))
   .map((t) => t.replace(/\.?$/, '.'))
   .filter((t) => t.length < 175 && makeQuestion(t));

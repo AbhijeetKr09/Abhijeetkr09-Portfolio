@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Opening from '../components/Opening.astro';
 import Story from '../components/Story.astro';
-import Avionyz from '../components/Avionyz.astro';
+import FullStack from '../components/FullStack.astro';
 import RotoAI from '../components/RotoAI.astro';
 import Projects from '../components/Projects.astro';
 import Toolbox from '../components/Toolbox.astro';
@@ -20,13 +20,10 @@ const jsonLd = {
   name: identity.name,
   url: home,
   email: `mailto:${identity.email}`,
-  jobTitle: site.avionyz.role,
+  jobTitle: 'Full-stack developer and AI/ML engineer',
   description: meta.description,
   sameAs: [identity.linkedin.url, identity.github.url],
-  worksFor: [
-    { '@type': 'Organization', name: 'Avionyz', url: 'https://avionyz.com' },
-    { '@type': 'Organization', name: 'RotoAI' },
-  ],
+  worksFor: { '@type': 'Organization', name: 'RotoAI' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'IILM University' },
   knowsAbout: site.toolbox.columns.map((c) => c.label),
 };
@@ -35,7 +32,7 @@ const jsonLd = {
 <Base title={meta.title} description={meta.description} path="/" jsonLd={jsonLd}>
   <Opening />
   <Story />
-  <Avionyz />
+  <FullStack />
   <RotoAI />
   <Projects />
   <Toolbox />

@@ -34,7 +34,7 @@ export function startStory(root: HTMLElement) {
     draw();
   };
 
-  // The avionyz.com scene is sampled from the real screenshot.
+  // The frontend scene is sampled from a real screenshot of this site.
   const readPhoto = (img: HTMLImageElement) => {
     const w = 240;
     const h = Math.round(w / 1.25);
@@ -46,13 +46,13 @@ export function startStory(root: HTMLElement) {
     x.drawImage(img, 0, 0, img.naturalWidth, h * scale, 0, 0, w, h);
     const d = x.getImageData(0, 0, w, h).data;
     const lum = new Float32Array(w * h);
-    const blue = new Uint8Array(w * h);
+    const tone = new Uint8Array(w * h);
     for (let i = 0; i < w * h; i++) {
       const [r, gr, bl] = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]];
       lum[i] = (r * 0.3 + gr * 0.59 + bl * 0.11) / 255;
-      blue[i] = bl - r > 40 ? 1 : 0;
+      tone[i] = r - bl > 60 ? 2 : bl - r > 40 ? 1 : 0;
     }
-    world.photo = { w, h, lum, blue };
+    world.photo = { w, h, lum, tone };
   };
 
   /** Story position: 0 to 3 are the chapters, fractions are in between. */

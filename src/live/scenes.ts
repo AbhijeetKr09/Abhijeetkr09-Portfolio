@@ -12,7 +12,7 @@ export const hash = (a: number, b: number) => {
 export interface World {
   sensors: Sensors;
   model: Pinn;
-  photo: { w: number; h: number; lum: Float32Array; blue: Uint8Array } | null;
+  photo: { w: number; h: number; lum: Float32Array; tone: Uint8Array } | null;
 }
 
 export const newWorld = (): World => ({
@@ -64,7 +64,7 @@ export function servers(g: Grid, t: number) {
   }
 }
 
-/** 1. avionyz.com, painted from the top down out of its real screenshot. */
+/** 1. This site, painted from the top down out of its own screenshot. */
 export function page(g: Grid, since: number, world: World) {
   const p = world.photo;
   if (!p) return;
@@ -80,7 +80,7 @@ export function page(g: Grid, since: number, world: World) {
       const k = py * p.w + px;
       const l = p.lum[k];
       const edge = y > painted - 1.2 && since < 1.6;
-      g.set(x0 + x, y0 + y, edge ? 1 : l > 0.93 ? 0.07 : 0.22 + (1 - l) * 0.78, edge ? AMBER : p.blue[k] ? SKY : l > 0.93 ? LINE : TEXT);
+      g.set(x0 + x, y0 + y, edge ? 1 : l < 0.12 ? 0.07 : 0.22 + l * 0.78, edge || p.tone[k] === 2 ? AMBER : p.tone[k] === 1 ? SKY : l < 0.12 ? LINE : TEXT);
     }
   }
 }

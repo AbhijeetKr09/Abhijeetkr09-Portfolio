@@ -1,7 +1,7 @@
-// Four small demos, one for each part of Avionyz. Everything here is simulated and says so on the page.
+// Three small demos of full-stack work. Everything here is simulated and says so on the page.
 import { loop, sharp, still, tokens } from './canvas';
 
-export function startAvionyz(root: HTMLElement) {
+export function startFullStack(root: HTMLElement) {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const panels = tabs.map((t) => root.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`)!);
   const pick = (n: number, focus = false) => {
@@ -24,28 +24,13 @@ export function startAvionyz(root: HTMLElement) {
   root.classList.add('is-live');
   pick(0);
 
-  windowSize(panels[0]);
-  newsroom(panels[1]);
-  graph(panels[2]);
-  functions(panels[3]);
+  publishing(panels[0]);
+  graph(panels[1]);
+  functions(panels[2]);
 }
 
-/** The site: shrink the window and the phone layout takes over. */
-function windowSize(panel: HTMLElement) {
-  const range = panel.querySelector('input')!;
-  const frame = panel.querySelector<HTMLElement>('[data-window]')!;
-  const set = () => {
-    const small = Number(range.value) < 45;
-    frame.style.width = `${range.value}%`;
-    frame.classList.toggle('is-phone', small);
-    range.setAttribute('aria-valuetext', small ? 'Phone size' : 'Desktop size');
-  };
-  range.addEventListener('input', set);
-  set();
-}
-
-/** The CMS: what you type goes live on the front page. */
-function newsroom(panel: HTMLElement) {
+/** The form: what you type goes live on the page. */
+function publishing(panel: HTMLElement) {
   const form = panel.querySelector('form')!;
   const input = panel.querySelector('input')!;
   const page = panel.querySelector<HTMLElement>('[data-front]')!;
@@ -158,7 +143,7 @@ function graph(panel: HTMLElement) {
   });
 }
 
-/** Serverless: a function starts for each reader, works for a moment and is gone. */
+/** Serverless: a function starts for each visitor, works for a moment and is gone. */
 function functions(panel: HTMLElement) {
   const canvas = panel.querySelector('canvas')!;
   const out = (n: string) => panel.querySelector<HTMLElement>(`[data-out="${n}"]`)!;

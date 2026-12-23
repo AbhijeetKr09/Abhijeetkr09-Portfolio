@@ -16,7 +16,7 @@ Tokens live in `src/styles/tokens.css`. Do not add a colour or typeface outside 
 |---|---|---|
 | Opening (`opening.ts`) | Starts a jet engine, or scrolls, and flies through it to one sentence about the work | Characters on a canvas |
 | Story (`story.ts`, `scenes.ts`) | Follows one page load: backend, frontend, data, model | Characters on a canvas |
-| Avionyz (`avionyz.ts`) | Resizes the real site, publishes a headline, reads a live graph, sends readers to serverless functions | Panels wipe open |
+| Full stack and cloud (`fullstack.ts`) | Publishes a headline, reads a live graph, sends visitors to serverless functions | Panels wipe open |
 | RotoAI (`rotor.ts`) | Unbalances a rotor, turns it by dragging; each role adds the instruments built in it | A lit 3D model in WebGL, `machine.ts`: steel and blue paint while healthy, amber when strained |
 | Projects (`projects.ts`, `ideas.ts`) | One working demo per project | Coloured cards stack while scrolling |
 | Toolbox (`toolbox.ts`, `match.ts`) | Filters skills by where they were used, or pastes a job and the wall sorts itself | Words glide to new places |
@@ -37,7 +37,7 @@ Only the opening, the story and the footer, which closes the loop, use character
 
 Posts are Markdown files in `src/content/blog`. The front matter takes `title`, `description`, `date`, and optionally `demo` (`machines`, `physics` or `clock`) and `draft: true`. The demo sits above the text: play first, read after. Code shown under a post is cut from the file that runs, between `#region` markers.
 
-**Wording rule from the owner:** never say alone, solo, sole engineer or one-person. Say "founding engineer" and "I work on" or "I built" for specific parts.
+**Wording rule from the owner:** never say alone, solo, sole engineer or one-person. Say "I work on" or "I built" for specific parts.
 
 ## 4. Look
 
@@ -55,7 +55,7 @@ Posts are Markdown files in `src/content/blog`. The front matter takes `title`, 
 
 ## 6. Pictures
 
-The only photos are real screenshots of avionyz.com. No people, no stock photos.
+The only picture is a real screenshot of this site (`src/assets/this-site.png`). No people, no stock photos.
 
 ## 7. Banned
 
